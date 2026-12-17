@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable, Iterator
 import logging
 import threading
 import time
@@ -19,6 +20,7 @@ from .protocol import (
     IntentSignal,
     ModelRequest,
     ModelResponse,
+    ModelStreamChunk,
     PrivacyTier,
 )
 from .store import CommonGroundStore
@@ -246,6 +248,96 @@ class CognitiveKernel:
             privacy=signal.privacy,
             rationale=rationale,
         )
+
+    def stream_intent(
+        self,
+        signal: IntentSignal,
+        on_complete: Callable[[CognitiveDelta], dict[str, Any] | None] | None = None,
+    ) -> Iterator[tuple[str, dict[str, Any]]]:
+        """Eagerly validate & stream an IntentSignal as (event_name, payload) pairs."""
+        snap = self.snapshot()
+        request = self.codec.encode(signal, snap)
+        channel, rationale = self.scheduler.select_channel(
+            urgency=signal.urgency,
+            cognitive_load=snap.cognitive_load,
+            idle_ms=snap.idle_ms,
+        )
+        chunk_iter = self.router.generate_stream(request)
+        return self._iter_intent_events(
+            signal=signal,
+            channel=channel,
+            rationale=rationale,
+            chunk_iter=chunk_iter,
+            on_complete=on_complete,
+        )
+
+    def _iter_intent_events(
+        self,
+        *,
+        signal: IntentSignal,
+        channel: DeliveryChannel,
+        rationale: str,
+        chunk_iter: Iterator[ModelStreamChunk],
+        on_complete: Callable[[CognitiveDelta], dict[str, Any] | None] | None,
+    ) -> Iterator[tuple[str, dict[str, Any]]]:
+        t0 = time.perf_counter()
+        yield (
+            "meta",
+            {
+                "channel": channel.value,
+                "privacy": signal.privacy.value,
+                "rationale": rationale,
+            },
+        )
+        parts: list[str] = []
+        last_chunk: ModelStreamChunk | None = None
+        for chunk in chunk_iter:
+            last_chunk = chunk
+            if chunk.delta:
+                parts.append(chunk.delta)
+                yield (
+                    "token",
+                    {
+                        "delta": chunk.delta,
+                        "driver": chunk.driver,
+                        "model": chunk.model,
+                        "is_local": chunk.is_local,
+                    },
+                )
+        full_text = "".join(parts).strip()
+        latency_ms = (
+            last_chunk.latency_ms
+            if last_chunk and last_chunk.latency_ms > 0.0
+            else (time.perf_counter() - t0) * 1000.0
+        )
+        synth = ModelResponse(
+            text=full_text,
+            driver=last_chunk.driver if last_chunk else "unknown",
+            model=last_chunk.model if last_chunk else "unknown",
+            latency_ms=latency_ms,
+            is_local=last_chunk.is_local if last_chunk else (signal.privacy == PrivacyTier.LOCAL_ONLY),
+            confidence=last_chunk.confidence if last_chunk else 0.7,
+            usage=dict(last_chunk.usage) if last_chunk else {},
+        )
+        delta = CognitiveDelta(
+            summary=self.codec.decode_summary(full_text),
+            full_text=full_text,
+            channel=channel,
+            agency_level=self.agency_gate.resolve(synth, signal),
+            confidence=synth.confidence,
+            driver=synth.driver,
+            model=synth.model,
+            latency_ms=synth.latency_ms,
+            is_local=synth.is_local,
+            privacy=signal.privacy,
+            rationale=rationale,
+        )
+        payload = delta.to_dict()
+        if on_complete is not None:
+            extra = on_complete(delta)
+            if extra:
+                payload.update(extra)
+        yield ("delta", payload)
 
 
 class CommonGroundCompactor:

@@ -423,6 +423,26 @@ class TestWindowsToastSurface(unittest.TestCase):
             payload = json.loads(proc.stdout.strip())
             self.assertEqual(payload.get("status"), "dry_run_ok")
 
+            for bad_url in ("http://192.168.1.10:8787", "file://localhost/test"):
+                bad_proc = subprocess.run(
+                    [
+                        ps_exe,
+                        "-NoProfile",
+                        "-NonInteractive",
+                        "-ExecutionPolicy",
+                        "Bypass",
+                        "-File",
+                        str(ps_path),
+                        "-DaemonUrl",
+                        bad_url,
+                        "-DryRun",
+                    ],
+                    capture_output=True,
+                    text=True,
+                    timeout=15,
+                )
+                self.assertNotEqual(bad_proc.returncode, 0, msg=f"Expected rejection for {bad_url}")
+
 
 if __name__ == "__main__":
     unittest.main()

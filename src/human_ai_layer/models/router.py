@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 from typing import Any
 
 from ..config import AppConfig
-from ..protocol import ModelRequest, ModelResponse, PrivacyTier
+from ..protocol import ModelRequest, ModelResponse, ModelStreamChunk, PrivacyTier
 from .base import ModelDriver, ModelError
 from .gemini import GeminiDriver
 from .ollama import OllamaDriver
@@ -80,3 +81,43 @@ class ModelRouter:
                 errors.append(f"{name}: {exc}")
         joined = "; ".join(errors) if errors else "no drivers registered"
         raise ModelError(f"All eligible model drivers failed ({joined})")
+
+    def generate_stream(self, request: ModelRequest) -> Iterator[ModelStreamChunk]:
+        """Stream chunks from the first eligible driver, enforcing PrivacyTier eagerly."""
+        errors: list[str] = []
+        for name in self._candidate_names(request):
+            driver = self._drivers[name]
+            caps = driver.capabilities()
+            if request.privacy == PrivacyTier.LOCAL_ONLY and not caps.is_local:
+                errors.append(f"{name}: skipped (cloud blocked for local_only)")
+                continue
+            if not driver.is_available():
+                errors.append(f"{name}: unavailable")
+                continue
+            try:
+                stream_it = iter(driver.generate_stream(request))
+                first = next(stream_it)
+            except StopIteration:
+                errors.append(f"{name}: empty stream")
+                continue
+            except ModelError as exc:
+                errors.append(f"{name}: {exc}")
+                continue
+            if request.privacy == PrivacyTier.LOCAL_ONLY and not first.is_local:
+                raise ModelError(f"{name}: non-local chunk blocked for local_only")
+            return self._guarded_stream(first, stream_it, name, request.privacy)
+        joined = "; ".join(errors) if errors else "no drivers registered"
+        raise ModelError(f"All eligible model drivers failed ({joined})")
+
+    @staticmethod
+    def _guarded_stream(
+        first: ModelStreamChunk,
+        rest: Iterator[ModelStreamChunk],
+        driver_name: str,
+        privacy: PrivacyTier,
+    ) -> Iterator[ModelStreamChunk]:
+        yield first
+        for chunk in rest:
+            if privacy == PrivacyTier.LOCAL_ONLY and not chunk.is_local:
+                raise ModelError(f"{driver_name}: non-local chunk blocked for local_only")
+            yield chunk

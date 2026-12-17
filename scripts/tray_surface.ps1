@@ -12,6 +12,9 @@ $parsedUri = $null
 if (-not [Uri]::TryCreate($DaemonUrl, [UriKind]::Absolute, [ref]$parsedUri)) {
     throw "Invalid DaemonUrl: $DaemonUrl"
 }
+if ($parsedUri.Scheme -notin @("http", "https")) {
+    throw "HTTP/HTTPS DaemonUrl required (got $($parsedUri.Scheme))."
+}
 if ($parsedUri.Host -notin @("127.0.0.1", "localhost", "::1")) {
     throw "Loopback-only DaemonUrl required (got $($parsedUri.Host))."
 }
@@ -21,7 +24,7 @@ if ($DryRun) {
     @{
         status       = "dry_run_ok"
         daemon_url   = $baseUrl
-        menu_actions = @("Status", "Inspect Queued Updates", "Pause/Resume Ambient Polling", "Quick Ask", "Quit")
+        menu_actions = @("Status", "Inspect Queued Updates", "Pause/Resume Ambient Polling", "Push-to-Talk", "Quick Ask", "Quit")
     } | ConvertTo-Json -Compress
     exit 0
 }
@@ -50,7 +53,7 @@ function Invoke-HalPost([string]$Route, [hashtable]$Body) {
 function Show-QuickAskDialog {
     $form = New-Object System.Windows.Forms.Form
     $form.Text = "human-ai-layer - Quick Ask"
-    $form.Size = New-Object System.Drawing.Size(440, 230)
+    $form.Size = New-Object System.Drawing.Size(440, 270)
     $form.StartPosition = "CenterScreen"
     $form.FormBorderStyle = "FixedDialog"
     $form.MaximizeBox = $false
@@ -67,23 +70,33 @@ function Show-QuickAskDialog {
     $promptBox.Multiline = $true
     $form.Controls.Add($promptBox)
 
+    $channelBox = New-Object System.Windows.Forms.ComboBox
+    $channelBox.Location = New-Object System.Drawing.Point(12, 112)
+    $channelBox.Size = New-Object System.Drawing.Size(220, 24)
+    $channelBox.DropDownStyle = [System.Windows.Forms.ComboBoxStyle]::DropDownList
+    [void]$channelBox.Items.Add("Interrupt Toast (0.92)")
+    [void]$channelBox.Items.Add("Ambient Toast (0.30)")
+    [void]$channelBox.Items.Add("Inline Dialog (0.60)")
+    $channelBox.SelectedIndex = 0
+    $form.Controls.Add($channelBox)
+
     $localCheck = New-Object System.Windows.Forms.CheckBox
     $localCheck.Text = "Local-Only (FW-T3, never cloud)"
-    $localCheck.Location = New-Object System.Drawing.Point(12, 112)
+    $localCheck.Location = New-Object System.Drawing.Point(12, 146)
     $localCheck.AutoSize = $true
     $localCheck.Checked = $true
     $form.Controls.Add($localCheck)
 
     $sendBtn = New-Object System.Windows.Forms.Button
     $sendBtn.Text = "Send"
-    $sendBtn.Location = New-Object System.Drawing.Point(246, 148)
+    $sendBtn.Location = New-Object System.Drawing.Point(246, 184)
     $sendBtn.DialogResult = [System.Windows.Forms.DialogResult]::OK
     $form.AcceptButton = $sendBtn
     $form.Controls.Add($sendBtn)
 
     $cancelBtn = New-Object System.Windows.Forms.Button
     $cancelBtn.Text = "Cancel"
-    $cancelBtn.Location = New-Object System.Drawing.Point(332, 148)
+    $cancelBtn.Location = New-Object System.Drawing.Point(332, 184)
     $cancelBtn.DialogResult = [System.Windows.Forms.DialogResult]::Cancel
     $form.CancelButton = $cancelBtn
     $form.Controls.Add($cancelBtn)
@@ -97,10 +110,15 @@ function Show-QuickAskDialog {
     }
     try {
         $privacy = if ($localCheck.Checked) { "local_only" } else { "cloud_redacted" }
+        $urgency = switch ($channelBox.SelectedIndex) {
+            1 { 0.30 }
+            2 { 0.60 }
+            default { 0.92 }
+        }
         $res = Invoke-HalPost "/intent" @{
             prompt  = $promptText
             surface = "tray"
-            urgency = 0.75
+            urgency = $urgency
             privacy = $privacy
         }
         [System.Windows.Forms.MessageBox]::Show(
@@ -171,6 +189,22 @@ $pollItem.Add_Click({
 
 $askItem = $menu.Items.Add("Quick Ask...")
 $askItem.Add_Click({ Show-QuickAskDialog })
+
+$pttItem = $menu.Items.Add("Push-to-Talk (Start / Stop)")
+$pttItem.Add_Click({
+    try {
+        $st = Invoke-HalGet "/ptt"
+        if (-not $st.ptt_active) {
+            Invoke-HalPost "/ptt" @{ action = "start" } | Out-Null
+            $trayIcon.ShowBalloonTip(2000, "human-ai-layer", "Push-to-Talk recording in volatile RAM...", [System.Windows.Forms.ToolTipIcon]::Info)
+        } else {
+            $res = Invoke-HalPost "/ptt" @{ action = "stop"; submit_intent = $true }
+            $trayIcon.ShowBalloonTip(2500, "human-ai-layer", "Push-to-Talk stopped (RAM wiped).", [System.Windows.Forms.ToolTipIcon]::Info)
+        }
+    } catch {
+        [System.Windows.Forms.MessageBox]::Show("Push-to-Talk failed: $($_.Exception.Message)", "human-ai-layer") | Out-Null
+    }
+})
 
 $menu.Items.Add("-") | Out-Null
 

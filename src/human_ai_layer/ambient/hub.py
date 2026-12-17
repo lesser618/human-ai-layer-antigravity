@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from ..config import AppConfig
 from ..protocol import AmbientEvent
+from .audio_ptt import PushToTalkAudioAdapter
 from .base import AmbientAdapter
 from .filesystem import FilesystemWatchAdapter
 from .system import SystemTelemetryAdapter
@@ -26,8 +27,18 @@ class AmbientHub:
                 enable_power=cfg.enable_power,
             ),
             FilesystemWatchAdapter(watch_dirs=cfg.watch_dirs),
+            PushToTalkAudioAdapter(
+                enabled=cfg.enable_audio_ptt,
+                ambient_vad_poll=cfg.enable_ambient_vad,
+            ),
         ]
         return cls(adapters=adapters)
+
+    def get_adapter(self, name: str) -> AmbientAdapter | None:
+        for adapter in self.adapters:
+            if adapter.name == name:
+                return adapter
+        return None
 
     def describe(self) -> list[dict[str, object]]:
         return [

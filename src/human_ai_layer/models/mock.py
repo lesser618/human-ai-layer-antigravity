@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from ..protocol import ModelRequest, ModelResponse
+from collections.abc import Iterator
+import re
+
+from ..protocol import ModelRequest, ModelResponse, ModelStreamChunk
 from .base import ModelCapabilities, ModelDriver
 
 
@@ -17,6 +20,7 @@ class MockModelDriver(ModelDriver):
             name="mock",
             default_model="deterministic-v1",
             is_local=True,
+            supports_streaming=True,
             endpoint="in-process",
         )
 
@@ -33,4 +37,32 @@ class MockModelDriver(ModelDriver):
             is_local=True,
             confidence=self.confidence,
             usage={"input_tokens": len(request.prompt.split()), "output_tokens": len(self.reply_text.split())},
+        )
+
+    def generate_stream(self, request: ModelRequest) -> Iterator[ModelStreamChunk]:
+        self.last_request = request
+        tokens = re.findall(r"\S+\s*", self.reply_text)
+        if not tokens and self.reply_text:
+            tokens = [self.reply_text]
+        for tok in tokens:
+            yield ModelStreamChunk(
+                delta=tok,
+                driver="mock",
+                model="deterministic-v1",
+                is_local=True,
+                done=False,
+                confidence=self.confidence,
+            )
+        yield ModelStreamChunk(
+            delta="",
+            driver="mock",
+            model="deterministic-v1",
+            is_local=True,
+            done=True,
+            confidence=self.confidence,
+            latency_ms=0.5,
+            usage={
+                "input_tokens": len(request.prompt.split()),
+                "output_tokens": len(self.reply_text.split()),
+            },
         )

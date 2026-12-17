@@ -43,6 +43,8 @@ class AppConfig:
     enable_window: bool = True
     enable_power: bool = True
     enable_toast: bool = True
+    enable_audio_ptt: bool = True
+    enable_ambient_vad: bool = False
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
     ollama_host: str = "http://127.0.0.1:11434"
@@ -97,6 +99,8 @@ class AppConfig:
             enable_window=_env_bool("HAL_ENABLE_WINDOW", True),
             enable_power=_env_bool("HAL_ENABLE_POWER", True),
             enable_toast=_env_bool("HAL_ENABLE_TOAST", True),
+            enable_audio_ptt=_env_bool("HAL_ENABLE_AUDIO_PTT", True),
+            enable_ambient_vad=_env_bool("HAL_ENABLE_AMBIENT_VAD", False),
             gemini_api_key=os.environ.get("GEMINI_API_KEY", "").strip(),
             gemini_model=os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip(),
             ollama_host=os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/"),

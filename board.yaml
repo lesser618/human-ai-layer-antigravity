@@ -25,11 +25,6 @@ columns:
 
   - name: ready
     items:
-      - id: 1
-        title: "Windows ARM64 native toast/system-tray surface adapter (PowerShell/WinRT)"
-        owner: "kepler-builder"
-        shape: "feature_slice"
-        threat_model: "Never display redacted clipboard contents on lock-screen notifications."
       - id: 2
         title: "Local Ollama background CommonGround summarizer (periodic state compaction)"
         owner: "kepler-builder"
@@ -54,3 +49,8 @@ columns:
         owner: "lucas"
         shape: "foundation"
         threat_model: "Secret redaction + blocked private windows + LOCAL_ONLY cloud barrier."
+      - id: 1
+        title: "Windows ARM64 native toast/system-tray surface adapter (PowerShell/WinRT)"
+        owner: "kepler-builder"
+        shape: "feature_slice"
+        threat_model: "Never display redacted clipboard contents on lock-screen notifications."

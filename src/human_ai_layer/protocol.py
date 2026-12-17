@@ -157,6 +157,23 @@ class ModelResponse:
 
 
 @dataclass(frozen=True)
+class ModelStreamChunk:
+    """Incremental token/delta chunk yielded by a streaming ModelDriver."""
+
+    delta: str
+    driver: str
+    model: str
+    is_local: bool
+    done: bool = False
+    confidence: float = 0.7
+    latency_ms: float = 0.0
+    usage: dict[str, int] = field(default_factory=dict)
+
+    def to_dict(self) -> dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass(frozen=True)
 class CognitiveDelta:
     """Compressed, attention-scheduled output delivered back to a human surface."""
 

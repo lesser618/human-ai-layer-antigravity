@@ -11,6 +11,7 @@ from .protocol import (
     IntentSignal,
     ModelRequest,
     ModelResponse,
+    ModelStreamChunk,
     PrivacyTier,
 )
 
@@ -24,5 +25,6 @@ __all__ = [
     "IntentSignal",
     "ModelRequest",
     "ModelResponse",
+    "ModelStreamChunk",
     "PrivacyTier",
 ]

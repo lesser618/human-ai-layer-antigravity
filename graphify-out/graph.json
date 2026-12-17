@@ -2,6 +2,76 @@
   "edges": [
     {
       "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/audio_ptt.py:35",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/audio_ptt.py",
+      "target": "py:src/human_ai_layer/ambient/audio_ptt.py::VadMetrics"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/audio_ptt.py:49",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/audio_ptt.py",
+      "target": "py:src/human_ai_layer/ambient/audio_ptt.py::analyze_pcm16_vad"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/audio_ptt.py:106",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/audio_ptt.py",
+      "target": "py:src/human_ai_layer/ambient/audio_ptt.py::_zero_bytearray"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/audio_ptt.py:115",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/audio_ptt.py",
+      "target": "py:src/human_ai_layer/ambient/audio_ptt.py::VolatileAudioBuffer"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/audio_ptt.py:151",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/audio_ptt.py",
+      "target": "py:src/human_ai_layer/ambient/audio_ptt.py::_WaveFormatEx"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/audio_ptt.py:164",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/audio_ptt.py",
+      "target": "py:src/human_ai_layer/ambient/audio_ptt.py::_WaveHdr"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/audio_ptt.py:177",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/audio_ptt.py",
+      "target": "py:src/human_ai_layer/ambient/audio_ptt.py::_get_winmm"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/audio_ptt.py:225",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/audio_ptt.py",
+      "target": "py:src/human_ai_layer/ambient/audio_ptt.py::_has_winmm_input_device"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/audio_ptt.py:233",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/audio_ptt.py",
+      "target": "py:src/human_ai_layer/ambient/audio_ptt.py::capture_winmm_pcm16"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/audio_ptt.py:272",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/audio_ptt.py",
+      "target": "py:src/human_ai_layer/ambient/audio_ptt.py::PushToTalkAudioAdapter"
+    },
+    {
+      "confidence": "EXTRACTED",
       "provenance": "src/human_ai_layer/ambient/base.py:10",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/ambient/base.py",
@@ -16,7 +86,7 @@
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/ambient/hub.py:13",
+      "provenance": "src/human_ai_layer/ambient/hub.py:14",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/ambient/hub.py",
       "target": "py:src/human_ai_layer/ambient/hub.py::AmbientHub"
@@ -79,49 +149,56 @@
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/cli.py:19",
+      "provenance": "src/human_ai_layer/cli.py:20",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/cli.py",
       "target": "py:src/human_ai_layer/cli.py::_cmd_doctor"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/cli.py:44",
+      "provenance": "src/human_ai_layer/cli.py:45",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/cli.py",
       "target": "py:src/human_ai_layer/cli.py::_cmd_models"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/cli.py:50",
+      "provenance": "src/human_ai_layer/cli.py:51",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/cli.py",
       "target": "py:src/human_ai_layer/cli.py::_cmd_ambient"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/cli.py:57",
+      "provenance": "src/human_ai_layer/cli.py:58",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/cli.py",
       "target": "py:src/human_ai_layer/cli.py::_cmd_ask"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/cli.py:86",
+      "provenance": "src/human_ai_layer/cli.py:96",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/cli.py",
+      "target": "py:src/human_ai_layer/cli.py::_cmd_ptt"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/cli.py:118",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/cli.py",
       "target": "py:src/human_ai_layer/cli.py::_cmd_daemon"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/cli.py:96",
+      "provenance": "src/human_ai_layer/cli.py:128",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/cli.py",
       "target": "py:src/human_ai_layer/cli.py::build_parser"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/cli.py:116",
+      "provenance": "src/human_ai_layer/cli.py:155",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/cli.py",
       "target": "py:src/human_ai_layer/cli.py::main"
@@ -149,112 +226,119 @@
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/daemon.py:26",
+      "provenance": "src/human_ai_layer/daemon.py:30",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/daemon.py",
+      "target": "py:src/human_ai_layer/daemon.py::is_loopback_host"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/daemon.py:35",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/daemon.py",
       "target": "py:src/human_ai_layer/daemon.py::HalDaemon"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/kernel.py:36",
+      "provenance": "src/human_ai_layer/kernel.py:38",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/kernel.py",
       "target": "py:src/human_ai_layer/kernel.py::_clamp_agency"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/kernel.py:44",
+      "provenance": "src/human_ai_layer/kernel.py:46",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/kernel.py",
       "target": "py:src/human_ai_layer/kernel.py::AttentionScheduler"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/kernel.py:61",
+      "provenance": "src/human_ai_layer/kernel.py:63",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/kernel.py",
       "target": "py:src/human_ai_layer/kernel.py::IntentCodec"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/kernel.py:98",
+      "provenance": "src/human_ai_layer/kernel.py:100",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/kernel.py",
       "target": "py:src/human_ai_layer/kernel.py::AgencyGate"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/kernel.py:113",
+      "provenance": "src/human_ai_layer/kernel.py:115",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/kernel.py",
       "target": "py:src/human_ai_layer/kernel.py::CognitiveKernel"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/kernel.py:251",
+      "provenance": "src/human_ai_layer/kernel.py:343",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/kernel.py",
       "target": "py:src/human_ai_layer/kernel.py::CommonGroundCompactor"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/models/base.py:12",
+      "provenance": "src/human_ai_layer/models/base.py:13",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/models/base.py",
       "target": "py:src/human_ai_layer/models/base.py::ModelError"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/models/base.py:17",
+      "provenance": "src/human_ai_layer/models/base.py:18",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/models/base.py",
       "target": "py:src/human_ai_layer/models/base.py::ModelCapabilities"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/models/base.py:30",
+      "provenance": "src/human_ai_layer/models/base.py:31",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/models/base.py",
       "target": "py:src/human_ai_layer/models/base.py::ModelDriver"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/models/gemini.py:14",
+      "provenance": "src/human_ai_layer/models/gemini.py:15",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/models/gemini.py",
       "target": "py:src/human_ai_layer/models/gemini.py::GeminiDriver"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/models/mock.py:9",
+      "provenance": "src/human_ai_layer/models/mock.py:12",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/models/mock.py",
       "target": "py:src/human_ai_layer/models/mock.py::MockModelDriver"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/models/ollama.py:14",
+      "provenance": "src/human_ai_layer/models/ollama.py:15",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/models/ollama.py",
       "target": "py:src/human_ai_layer/models/ollama.py::OllamaDriver"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/models/openai_compat.py:15",
+      "provenance": "src/human_ai_layer/models/openai_compat.py:16",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/models/openai_compat.py",
       "target": "py:src/human_ai_layer/models/openai_compat.py::_looks_local"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/models/openai_compat.py:20",
+      "provenance": "src/human_ai_layer/models/openai_compat.py:21",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/models/openai_compat.py",
       "target": "py:src/human_ai_layer/models/openai_compat.py::OpenAICompatDriver"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/models/router.py:15",
+      "provenance": "src/human_ai_layer/models/router.py:16",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/models/router.py",
       "target": "py:src/human_ai_layer/models/router.py::ModelRouter"
@@ -360,6 +444,13 @@
     {
       "confidence": "EXTRACTED",
       "provenance": "src/human_ai_layer/protocol.py:160",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/protocol.py",
+      "target": "py:src/human_ai_layer/protocol.py::ModelStreamChunk"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/protocol.py:177",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/protocol.py",
       "target": "py:src/human_ai_layer/protocol.py::CognitiveDelta"
@@ -517,6 +608,62 @@
       "relation": "DEFINES",
       "source": "py:tests/test_human_ai_layer.py",
       "target": "py:tests/test_human_ai_layer.py::TestCommonGroundCompactor"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_wave3_stream_and_ptt.py:46",
+      "relation": "DEFINES",
+      "source": "py:tests/test_wave3_stream_and_ptt.py",
+      "target": "py:tests/test_wave3_stream_and_ptt.py::_make_pcm16_silence"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_wave3_stream_and_ptt.py:51",
+      "relation": "DEFINES",
+      "source": "py:tests/test_wave3_stream_and_ptt.py",
+      "target": "py:tests/test_wave3_stream_and_ptt.py::_make_pcm16_sine"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_wave3_stream_and_ptt.py:65",
+      "relation": "DEFINES",
+      "source": "py:tests/test_wave3_stream_and_ptt.py",
+      "target": "py:tests/test_wave3_stream_and_ptt.py::_parse_sse_events"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_wave3_stream_and_ptt.py:82",
+      "relation": "DEFINES",
+      "source": "py:tests/test_wave3_stream_and_ptt.py",
+      "target": "py:tests/test_wave3_stream_and_ptt.py::_FakeCloudOnlyDriver"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_wave3_stream_and_ptt.py:103",
+      "relation": "DEFINES",
+      "source": "py:tests/test_wave3_stream_and_ptt.py",
+      "target": "py:tests/test_wave3_stream_and_ptt.py::_SpoofedLocalStreamDriver"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_wave3_stream_and_ptt.py:125",
+      "relation": "DEFINES",
+      "source": "py:tests/test_wave3_stream_and_ptt.py",
+      "target": "py:tests/test_wave3_stream_and_ptt.py::_FakeLineResponse"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_wave3_stream_and_ptt.py:139",
+      "relation": "DEFINES",
+      "source": "py:tests/test_wave3_stream_and_ptt.py",
+      "target": "py:tests/test_wave3_stream_and_ptt.py::TestWave3StreamingSSE"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_wave3_stream_and_ptt.py:279",
+      "relation": "DEFINES",
+      "source": "py:tests/test_wave3_stream_and_ptt.py",
+      "target": "py:tests/test_wave3_stream_and_ptt.py::TestWave3PushToTalkAudio"
     },
     {
       "confidence": "EXTRACTED",
@@ -1717,6 +1864,41 @@
     },
     {
       "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave3_brief.md:14",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave3_brief.md",
+      "target": "py:src/human_ai_layer/ambient/audio_ptt.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave3_brief.md:15",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave3_brief.md",
+      "target": "py:src/human_ai_layer/protocol.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave3_brief.md:15",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave3_brief.md",
+      "target": "py:src/human_ai_layer/kernel.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave3_brief.md:15",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave3_brief.md",
+      "target": "py:src/human_ai_layer/daemon.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave3_brief.md:17",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave3_brief.md",
+      "target": "py:tests/test_wave3_stream_and_ptt.py"
+    },
+    {
+      "confidence": "INFERRED",
       "provenance": ".agents/briefs/kepler_wave1_brief.md:15",
       "relation": "DOCUMENTS",
       "source": "md:.agents/briefs/kepler_wave1_brief.md",
@@ -1901,6 +2083,83 @@
       "name": "__init__"
     },
     {
+      "file": "src/human_ai_layer/ambient/audio_ptt.py",
+      "id": "py:src/human_ai_layer/ambient/audio_ptt.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "audio_ptt"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/audio_ptt.py",
+      "id": "py:src/human_ai_layer/ambient/audio_ptt.py::VadMetrics",
+      "kind": "class",
+      "line": 35,
+      "name": "VadMetrics"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/audio_ptt.py",
+      "id": "py:src/human_ai_layer/ambient/audio_ptt.py::analyze_pcm16_vad",
+      "kind": "function",
+      "line": 49,
+      "name": "analyze_pcm16_vad"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/audio_ptt.py",
+      "id": "py:src/human_ai_layer/ambient/audio_ptt.py::_zero_bytearray",
+      "kind": "function",
+      "line": 106,
+      "name": "_zero_bytearray"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/audio_ptt.py",
+      "id": "py:src/human_ai_layer/ambient/audio_ptt.py::VolatileAudioBuffer",
+      "kind": "class",
+      "line": 115,
+      "name": "VolatileAudioBuffer"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/audio_ptt.py",
+      "id": "py:src/human_ai_layer/ambient/audio_ptt.py::_WaveFormatEx",
+      "kind": "class",
+      "line": 151,
+      "name": "_WaveFormatEx"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/audio_ptt.py",
+      "id": "py:src/human_ai_layer/ambient/audio_ptt.py::_WaveHdr",
+      "kind": "class",
+      "line": 164,
+      "name": "_WaveHdr"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/audio_ptt.py",
+      "id": "py:src/human_ai_layer/ambient/audio_ptt.py::_get_winmm",
+      "kind": "function",
+      "line": 177,
+      "name": "_get_winmm"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/audio_ptt.py",
+      "id": "py:src/human_ai_layer/ambient/audio_ptt.py::_has_winmm_input_device",
+      "kind": "function",
+      "line": 225,
+      "name": "_has_winmm_input_device"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/audio_ptt.py",
+      "id": "py:src/human_ai_layer/ambient/audio_ptt.py::capture_winmm_pcm16",
+      "kind": "function",
+      "line": 233,
+      "name": "capture_winmm_pcm16"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/audio_ptt.py",
+      "id": "py:src/human_ai_layer/ambient/audio_ptt.py::PushToTalkAudioAdapter",
+      "kind": "class",
+      "line": 272,
+      "name": "PushToTalkAudioAdapter"
+    },
+    {
       "file": "src/human_ai_layer/ambient/base.py",
       "id": "py:src/human_ai_layer/ambient/base.py",
       "kind": "python_module",
@@ -1939,7 +2198,7 @@
       "file": "src/human_ai_layer/ambient/hub.py",
       "id": "py:src/human_ai_layer/ambient/hub.py::AmbientHub",
       "kind": "class",
-      "line": 13,
+      "line": 14,
       "name": "AmbientHub"
     },
     {
@@ -2023,49 +2282,56 @@
       "file": "src/human_ai_layer/cli.py",
       "id": "py:src/human_ai_layer/cli.py::_cmd_doctor",
       "kind": "function",
-      "line": 19,
+      "line": 20,
       "name": "_cmd_doctor"
     },
     {
       "file": "src/human_ai_layer/cli.py",
       "id": "py:src/human_ai_layer/cli.py::_cmd_models",
       "kind": "function",
-      "line": 44,
+      "line": 45,
       "name": "_cmd_models"
     },
     {
       "file": "src/human_ai_layer/cli.py",
       "id": "py:src/human_ai_layer/cli.py::_cmd_ambient",
       "kind": "function",
-      "line": 50,
+      "line": 51,
       "name": "_cmd_ambient"
     },
     {
       "file": "src/human_ai_layer/cli.py",
       "id": "py:src/human_ai_layer/cli.py::_cmd_ask",
       "kind": "function",
-      "line": 57,
+      "line": 58,
       "name": "_cmd_ask"
+    },
+    {
+      "file": "src/human_ai_layer/cli.py",
+      "id": "py:src/human_ai_layer/cli.py::_cmd_ptt",
+      "kind": "function",
+      "line": 96,
+      "name": "_cmd_ptt"
     },
     {
       "file": "src/human_ai_layer/cli.py",
       "id": "py:src/human_ai_layer/cli.py::_cmd_daemon",
       "kind": "function",
-      "line": 86,
+      "line": 118,
       "name": "_cmd_daemon"
     },
     {
       "file": "src/human_ai_layer/cli.py",
       "id": "py:src/human_ai_layer/cli.py::build_parser",
       "kind": "function",
-      "line": 96,
+      "line": 128,
       "name": "build_parser"
     },
     {
       "file": "src/human_ai_layer/cli.py",
       "id": "py:src/human_ai_layer/cli.py::main",
       "kind": "function",
-      "line": 116,
+      "line": 155,
       "name": "main"
     },
     {
@@ -2105,9 +2371,16 @@
     },
     {
       "file": "src/human_ai_layer/daemon.py",
+      "id": "py:src/human_ai_layer/daemon.py::is_loopback_host",
+      "kind": "function",
+      "line": 30,
+      "name": "is_loopback_host"
+    },
+    {
+      "file": "src/human_ai_layer/daemon.py",
       "id": "py:src/human_ai_layer/daemon.py::HalDaemon",
       "kind": "class",
-      "line": 26,
+      "line": 35,
       "name": "HalDaemon"
     },
     {
@@ -2121,42 +2394,42 @@
       "file": "src/human_ai_layer/kernel.py",
       "id": "py:src/human_ai_layer/kernel.py::_clamp_agency",
       "kind": "function",
-      "line": 36,
+      "line": 38,
       "name": "_clamp_agency"
     },
     {
       "file": "src/human_ai_layer/kernel.py",
       "id": "py:src/human_ai_layer/kernel.py::AttentionScheduler",
       "kind": "class",
-      "line": 44,
+      "line": 46,
       "name": "AttentionScheduler"
     },
     {
       "file": "src/human_ai_layer/kernel.py",
       "id": "py:src/human_ai_layer/kernel.py::IntentCodec",
       "kind": "class",
-      "line": 61,
+      "line": 63,
       "name": "IntentCodec"
     },
     {
       "file": "src/human_ai_layer/kernel.py",
       "id": "py:src/human_ai_layer/kernel.py::AgencyGate",
       "kind": "class",
-      "line": 98,
+      "line": 100,
       "name": "AgencyGate"
     },
     {
       "file": "src/human_ai_layer/kernel.py",
       "id": "py:src/human_ai_layer/kernel.py::CognitiveKernel",
       "kind": "class",
-      "line": 113,
+      "line": 115,
       "name": "CognitiveKernel"
     },
     {
       "file": "src/human_ai_layer/kernel.py",
       "id": "py:src/human_ai_layer/kernel.py::CommonGroundCompactor",
       "kind": "class",
-      "line": 251,
+      "line": 343,
       "name": "CommonGroundCompactor"
     },
     {
@@ -2177,21 +2450,21 @@
       "file": "src/human_ai_layer/models/base.py",
       "id": "py:src/human_ai_layer/models/base.py::ModelError",
       "kind": "class",
-      "line": 12,
+      "line": 13,
       "name": "ModelError"
     },
     {
       "file": "src/human_ai_layer/models/base.py",
       "id": "py:src/human_ai_layer/models/base.py::ModelCapabilities",
       "kind": "class",
-      "line": 17,
+      "line": 18,
       "name": "ModelCapabilities"
     },
     {
       "file": "src/human_ai_layer/models/base.py",
       "id": "py:src/human_ai_layer/models/base.py::ModelDriver",
       "kind": "class",
-      "line": 30,
+      "line": 31,
       "name": "ModelDriver"
     },
     {
@@ -2205,7 +2478,7 @@
       "file": "src/human_ai_layer/models/gemini.py",
       "id": "py:src/human_ai_layer/models/gemini.py::GeminiDriver",
       "kind": "class",
-      "line": 14,
+      "line": 15,
       "name": "GeminiDriver"
     },
     {
@@ -2219,7 +2492,7 @@
       "file": "src/human_ai_layer/models/mock.py",
       "id": "py:src/human_ai_layer/models/mock.py::MockModelDriver",
       "kind": "class",
-      "line": 9,
+      "line": 12,
       "name": "MockModelDriver"
     },
     {
@@ -2233,7 +2506,7 @@
       "file": "src/human_ai_layer/models/ollama.py",
       "id": "py:src/human_ai_layer/models/ollama.py::OllamaDriver",
       "kind": "class",
-      "line": 14,
+      "line": 15,
       "name": "OllamaDriver"
     },
     {
@@ -2247,14 +2520,14 @@
       "file": "src/human_ai_layer/models/openai_compat.py",
       "id": "py:src/human_ai_layer/models/openai_compat.py::_looks_local",
       "kind": "function",
-      "line": 15,
+      "line": 16,
       "name": "_looks_local"
     },
     {
       "file": "src/human_ai_layer/models/openai_compat.py",
       "id": "py:src/human_ai_layer/models/openai_compat.py::OpenAICompatDriver",
       "kind": "class",
-      "line": 20,
+      "line": 21,
       "name": "OpenAICompatDriver"
     },
     {
@@ -2268,7 +2541,7 @@
       "file": "src/human_ai_layer/models/router.py",
       "id": "py:src/human_ai_layer/models/router.py::ModelRouter",
       "kind": "class",
-      "line": 15,
+      "line": 16,
       "name": "ModelRouter"
     },
     {
@@ -2385,9 +2658,16 @@
     },
     {
       "file": "src/human_ai_layer/protocol.py",
-      "id": "py:src/human_ai_layer/protocol.py::CognitiveDelta",
+      "id": "py:src/human_ai_layer/protocol.py::ModelStreamChunk",
       "kind": "class",
       "line": 160,
+      "name": "ModelStreamChunk"
+    },
+    {
+      "file": "src/human_ai_layer/protocol.py",
+      "id": "py:src/human_ai_layer/protocol.py::CognitiveDelta",
+      "kind": "class",
+      "line": 177,
       "name": "CognitiveDelta"
     },
     {
@@ -2571,6 +2851,69 @@
       "kind": "class",
       "line": 327,
       "name": "TestCommonGroundCompactor"
+    },
+    {
+      "file": "tests/test_wave3_stream_and_ptt.py",
+      "id": "py:tests/test_wave3_stream_and_ptt.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "test_wave3_stream_and_ptt"
+    },
+    {
+      "file": "tests/test_wave3_stream_and_ptt.py",
+      "id": "py:tests/test_wave3_stream_and_ptt.py::_make_pcm16_silence",
+      "kind": "function",
+      "line": 46,
+      "name": "_make_pcm16_silence"
+    },
+    {
+      "file": "tests/test_wave3_stream_and_ptt.py",
+      "id": "py:tests/test_wave3_stream_and_ptt.py::_make_pcm16_sine",
+      "kind": "function",
+      "line": 51,
+      "name": "_make_pcm16_sine"
+    },
+    {
+      "file": "tests/test_wave3_stream_and_ptt.py",
+      "id": "py:tests/test_wave3_stream_and_ptt.py::_parse_sse_events",
+      "kind": "function",
+      "line": 65,
+      "name": "_parse_sse_events"
+    },
+    {
+      "file": "tests/test_wave3_stream_and_ptt.py",
+      "id": "py:tests/test_wave3_stream_and_ptt.py::_FakeCloudOnlyDriver",
+      "kind": "class",
+      "line": 82,
+      "name": "_FakeCloudOnlyDriver"
+    },
+    {
+      "file": "tests/test_wave3_stream_and_ptt.py",
+      "id": "py:tests/test_wave3_stream_and_ptt.py::_SpoofedLocalStreamDriver",
+      "kind": "class",
+      "line": 103,
+      "name": "_SpoofedLocalStreamDriver"
+    },
+    {
+      "file": "tests/test_wave3_stream_and_ptt.py",
+      "id": "py:tests/test_wave3_stream_and_ptt.py::_FakeLineResponse",
+      "kind": "class",
+      "line": 125,
+      "name": "_FakeLineResponse"
+    },
+    {
+      "file": "tests/test_wave3_stream_and_ptt.py",
+      "id": "py:tests/test_wave3_stream_and_ptt.py::TestWave3StreamingSSE",
+      "kind": "class",
+      "line": 139,
+      "name": "TestWave3StreamingSSE"
+    },
+    {
+      "file": "tests/test_wave3_stream_and_ptt.py",
+      "id": "py:tests/test_wave3_stream_and_ptt.py::TestWave3PushToTalkAudio",
+      "kind": "class",
+      "line": 279,
+      "name": "TestWave3PushToTalkAudio"
     },
     {
       "file": "tests/test_win_surface.py",
@@ -3791,6 +4134,13 @@
       "name": "antigravity_wave2_brief.md"
     },
     {
+      "file": ".agents/briefs/antigravity_wave3_brief.md",
+      "id": "md:.agents/briefs/antigravity_wave3_brief.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "antigravity_wave3_brief.md"
+    },
+    {
       "file": ".agents/briefs/kepler_wave1_brief.md",
       "id": "md:.agents/briefs/kepler_wave1_brief.md",
       "kind": "doc",
@@ -3900,17 +4250,17 @@
   "schema_version": "graphify-pcos.v1.0",
   "stats": {
     "confidence": {
-      "EXTRACTED": 229,
-      "INFERRED": 39
+      "EXTRACTED": 250,
+      "INFERRED": 44
     },
-    "edge_count": 268,
+    "edge_count": 294,
     "kinds": {
-      "class": 66,
-      "doc": 26,
-      "function": 163,
-      "python_module": 33
+      "class": 77,
+      "doc": 27,
+      "function": 173,
+      "python_module": 35
     },
-    "node_count": 288,
+    "node_count": 312,
     "top_hubs": [
       {
         "id": "md:AGENTS.md",
@@ -3921,24 +4271,24 @@
       },
       {
         "id": "py:src/human_ai_layer/kernel.py",
-        "in_degree": 5,
+        "in_degree": 6,
         "kind": "python_module",
         "name": "kernel",
         "out_degree": 6
       },
       {
         "id": "py:src/human_ai_layer/protocol.py",
-        "in_degree": 4,
+        "in_degree": 5,
         "kind": "python_module",
         "name": "protocol",
-        "out_degree": 9
+        "out_degree": 10
       },
       {
         "id": "py:src/human_ai_layer/daemon.py",
-        "in_degree": 3,
+        "in_degree": 4,
         "kind": "python_module",
         "name": "daemon",
-        "out_degree": 1
+        "out_degree": 2
       },
       {
         "id": "py:tools/devstack/dev_stack_unslop.py",
@@ -3990,6 +4340,20 @@
         "out_degree": 12
       },
       {
+        "id": "py:src/human_ai_layer/ambient/audio_ptt.py",
+        "in_degree": 1,
+        "kind": "python_module",
+        "name": "audio_ptt",
+        "out_degree": 10
+      },
+      {
+        "id": "py:tests/test_wave3_stream_and_ptt.py",
+        "in_degree": 1,
+        "kind": "python_module",
+        "name": "test_wave3_stream_and_ptt",
+        "out_degree": 8
+      },
+      {
         "id": "py:src/human_ai_layer/privacy.py",
         "in_degree": 1,
         "kind": "python_module",
@@ -4002,20 +4366,6 @@
         "kind": "doc",
         "name": "antigravity_wave1_brief.md",
         "out_degree": 4
-      },
-      {
-        "id": "py:src/human_ai_layer/models/base.py",
-        "in_degree": 1,
-        "kind": "python_module",
-        "name": "base",
-        "out_degree": 3
-      },
-      {
-        "id": "md:KEPLER_HANDOFF.md",
-        "in_degree": 1,
-        "kind": "doc",
-        "name": "KEPLER_HANDOFF.md",
-        "out_degree": 2
       }
     ]
   }

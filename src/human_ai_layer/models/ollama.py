@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 import json
 import time
 import urllib.error
 import urllib.request
 
-from ..protocol import ModelRequest, ModelResponse
+from ..protocol import ModelRequest, ModelResponse, ModelStreamChunk
 from .base import ModelCapabilities, ModelDriver, ModelError
 
 
@@ -41,27 +42,31 @@ class OllamaDriver(ModelDriver):
         except (urllib.error.URLError, TimeoutError, OSError):
             return False
 
-    def generate(self, request: ModelRequest) -> ModelResponse:
+    def _build_chat_request(
+        self, request: ModelRequest, *, stream: bool
+    ) -> urllib.request.Request:
         messages = []
         if request.system:
             messages.append({"role": "system", "content": request.system})
         messages.append({"role": "user", "content": request.prompt})
-
         body = {
             "model": self.model,
             "messages": messages,
-            "stream": False,
+            "stream": stream,
             "options": {
                 "temperature": request.temperature,
                 "num_predict": request.max_tokens,
             },
         }
-        req = urllib.request.Request(
+        return urllib.request.Request(
             f"{self.host}/api/chat",
             data=json.dumps(body).encode("utf-8"),
             headers={"Content-Type": "application/json"},
             method="POST",
         )
+
+    def generate(self, request: ModelRequest) -> ModelResponse:
+        req = self._build_chat_request(request, stream=False)
         t0 = time.perf_counter()
         try:
             with urllib.request.urlopen(req, timeout=request.timeout_s) as resp:
@@ -89,3 +94,40 @@ class OllamaDriver(ModelDriver):
             usage=usage,
             raw=raw,
         )
+
+    def generate_stream(self, request: ModelRequest) -> Iterator[ModelStreamChunk]:
+        req = self._build_chat_request(request, stream=True)
+        t0 = time.perf_counter()
+        try:
+            with urllib.request.urlopen(req, timeout=request.timeout_s) as resp:
+                for raw_line in resp:
+                    line = raw_line.decode("utf-8", errors="ignore").strip()
+                    if not line:
+                        continue
+                    item = json.loads(line)
+                    msg = item.get("message") if isinstance(item.get("message"), dict) else {}
+                    delta = str(msg.get("content", ""))
+                    done = bool(item.get("done", False))
+                    usage = (
+                        {
+                            "input_tokens": int(item.get("prompt_eval_count", 0)),
+                            "output_tokens": int(item.get("eval_count", 0)),
+                        }
+                        if done
+                        else {}
+                    )
+                    yield ModelStreamChunk(
+                        delta=delta,
+                        driver="ollama",
+                        model=str(item.get("model") or self.model),
+                        is_local=True,
+                        done=done,
+                        confidence=0.72,
+                        latency_ms=(time.perf_counter() - t0) * 1000.0 if done else 0.0,
+                        usage=usage,
+                    )
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="ignore")[:300]
+            raise ModelError(f"Ollama HTTP {exc.code}: {detail}") from exc
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+            raise ModelError(f"Ollama stream failed ({self.host}): {exc}") from exc

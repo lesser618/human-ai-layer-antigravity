@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
+from collections.abc import Iterator
 from dataclasses import asdict, dataclass
 from typing import Any
 
-from ..protocol import ModelRequest, ModelResponse
+from ..protocol import ModelRequest, ModelResponse, ModelStreamChunk
 
 
 class ModelError(RuntimeError):
@@ -41,3 +42,17 @@ class ModelDriver(ABC):
     @abstractmethod
     def generate(self, request: ModelRequest) -> ModelResponse:
         """Execute a single ModelRequest and return a normalized ModelResponse."""
+
+    def generate_stream(self, request: ModelRequest) -> Iterator[ModelStreamChunk]:
+        """Yield incremental ModelStreamChunk items (defaults to single-shot fallback)."""
+        resp = self.generate(request)
+        yield ModelStreamChunk(
+            delta=resp.text,
+            driver=resp.driver,
+            model=resp.model,
+            is_local=resp.is_local,
+            done=True,
+            confidence=resp.confidence,
+            latency_ms=resp.latency_ms,
+            usage=dict(resp.usage),
+        )

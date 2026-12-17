@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterator
 import json
 import time
 import urllib.error
 import urllib.request
 
-from ..protocol import ModelRequest, ModelResponse
+from ..protocol import ModelRequest, ModelResponse, ModelStreamChunk
 from .base import ModelCapabilities, ModelDriver, ModelError
 
 
@@ -34,11 +35,7 @@ class GeminiDriver(ModelDriver):
     def is_available(self) -> bool:
         return bool(self.api_key)
 
-    def generate(self, request: ModelRequest) -> ModelResponse:
-        if not self.api_key:
-            raise ModelError("GEMINI_API_KEY is not configured.")
-
-        url = f"{self.BASE_URL}/{self.model}:generateContent?key={self.api_key}"
+    def _build_body(self, request: ModelRequest) -> dict[str, object]:
         body: dict[str, object] = {
             "contents": [{"role": "user", "parts": [{"text": request.prompt}]}],
             "generationConfig": {
@@ -48,6 +45,14 @@ class GeminiDriver(ModelDriver):
         }
         if request.system:
             body["systemInstruction"] = {"parts": [{"text": request.system}]}
+        return body
+
+    def generate(self, request: ModelRequest) -> ModelResponse:
+        if not self.api_key:
+            raise ModelError("GEMINI_API_KEY is not configured.")
+
+        url = f"{self.BASE_URL}/{self.model}:generateContent?key={self.api_key}"
+        body = self._build_body(request)
 
         req = urllib.request.Request(
             url,
@@ -83,8 +88,64 @@ class GeminiDriver(ModelDriver):
             raw=raw,
         )
 
+    def generate_stream(self, request: ModelRequest) -> Iterator[ModelStreamChunk]:
+        if not self.api_key:
+            raise ModelError("GEMINI_API_KEY is not configured.")
+
+        url = f"{self.BASE_URL}/{self.model}:streamGenerateContent?alt=sse&key={self.api_key}"
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(self._build_body(request)).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        t0 = time.perf_counter()
+        last_usage: dict[str, int] = {}
+        try:
+            with urllib.request.urlopen(req, timeout=request.timeout_s) as resp:
+                for raw_line in resp:
+                    line = raw_line.decode("utf-8", errors="ignore").strip()
+                    if not line.startswith("data:"):
+                        continue
+                    payload = line[5:].strip()
+                    if not payload or payload == "[DONE]":
+                        continue
+                    raw = json.loads(payload)
+                    delta = self._extract_raw_parts(raw)
+                    usage_meta = raw.get("usageMetadata") or {}
+                    if usage_meta:
+                        last_usage = {
+                            "input_tokens": int(usage_meta.get("promptTokenCount", 0)),
+                            "output_tokens": int(usage_meta.get("candidatesTokenCount", 0)),
+                        }
+                    if delta:
+                        yield ModelStreamChunk(
+                            delta=delta,
+                            driver="gemini",
+                            model=self.model,
+                            is_local=False,
+                            done=False,
+                            confidence=0.80,
+                        )
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", errors="ignore")[:300]
+            raise ModelError(f"Gemini HTTP {exc.code}: {detail}") from exc
+        except (urllib.error.URLError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+            raise ModelError(f"Gemini stream failed: {exc}") from exc
+
+        yield ModelStreamChunk(
+            delta="",
+            driver="gemini",
+            model=self.model,
+            is_local=False,
+            done=True,
+            confidence=0.80,
+            latency_ms=(time.perf_counter() - t0) * 1000.0,
+            usage=last_usage,
+        )
+
     @staticmethod
-    def _extract_text(raw: dict[str, object]) -> str:
+    def _extract_raw_parts(raw: dict[str, object]) -> str:
         candidates = raw.get("candidates")
         if not isinstance(candidates, list) or not candidates:
             return ""
@@ -93,6 +154,8 @@ class GeminiDriver(ModelDriver):
         parts = content.get("parts")
         if not isinstance(parts, list):
             return ""
-        return "".join(
-            str(p.get("text", "")) for p in parts if isinstance(p, dict)
-        ).strip()
+        return "".join(str(p.get("text", "")) for p in parts if isinstance(p, dict))
+
+    @staticmethod
+    def _extract_text(raw: dict[str, object]) -> str:
+        return GeminiDriver._extract_raw_parts(raw).strip()
