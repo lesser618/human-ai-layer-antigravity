@@ -9,17 +9,69 @@ from __future__ import annotations
 import contextlib
 import ctypes
 import platform
+import threading
 import time
+from typing import Any
 
 from ..privacy import hash_text, is_blocked_window, redact_text
 from ..protocol import AmbientEvent, PrivacyTier
 from .base import AmbientAdapter
 
 _CF_UNICODETEXT = 13
+_WIN32_LOCK = threading.Lock()
+_WIN32_APIS: tuple[Any, Any] | None = None
+
+
+def _configure_win32_apis(user32: Any, kernel32: Any) -> tuple[Any, Any]:
+    user32.GetForegroundWindow.argtypes = []
+    user32.GetForegroundWindow.restype = ctypes.c_void_p
+    user32.GetWindowTextLengthW.argtypes = [ctypes.c_void_p]
+    user32.GetWindowTextLengthW.restype = ctypes.c_int
+    user32.GetWindowTextW.argtypes = [ctypes.c_void_p, ctypes.c_wchar_p, ctypes.c_int]
+    user32.GetWindowTextW.restype = ctypes.c_int
+    user32.GetWindowThreadProcessId.argtypes = [
+        ctypes.c_void_p,
+        ctypes.POINTER(ctypes.c_ulong),
+    ]
+    user32.GetWindowThreadProcessId.restype = ctypes.c_ulong
+    user32.GetLastInputInfo.argtypes = [ctypes.c_void_p]
+    user32.GetLastInputInfo.restype = ctypes.c_int
+    user32.OpenClipboard.argtypes = [ctypes.c_void_p]
+    user32.OpenClipboard.restype = ctypes.c_int
+    user32.CloseClipboard.argtypes = []
+    user32.CloseClipboard.restype = ctypes.c_int
+    user32.IsClipboardFormatAvailable.argtypes = [ctypes.c_uint]
+    user32.IsClipboardFormatAvailable.restype = ctypes.c_int
+    user32.GetClipboardData.argtypes = [ctypes.c_uint]
+    user32.GetClipboardData.restype = ctypes.c_void_p
+
+    kernel32.GetTickCount64.argtypes = []
+    kernel32.GetTickCount64.restype = ctypes.c_ulonglong
+    kernel32.GetSystemPowerStatus.argtypes = [ctypes.c_void_p]
+    kernel32.GetSystemPowerStatus.restype = ctypes.c_int
+    kernel32.GlobalLock.argtypes = [ctypes.c_void_p]
+    kernel32.GlobalLock.restype = ctypes.c_void_p
+    kernel32.GlobalSize.argtypes = [ctypes.c_void_p]
+    kernel32.GlobalSize.restype = ctypes.c_size_t
+    kernel32.GlobalUnlock.argtypes = [ctypes.c_void_p]
+    kernel32.GlobalUnlock.restype = ctypes.c_int
+    return user32, kernel32
+
+
+def _get_win32_apis() -> tuple[Any, Any]:
+    global _WIN32_APIS
+    if _WIN32_APIS is not None:
+        return _WIN32_APIS
+    with _WIN32_LOCK:
+        if _WIN32_APIS is None:
+            u32 = ctypes.WinDLL("user32", use_last_error=True)  # type: ignore[attr-defined]
+            k32 = ctypes.WinDLL("kernel32", use_last_error=True)  # type: ignore[attr-defined]
+            _WIN32_APIS = _configure_win32_apis(u32, k32)
+        return _WIN32_APIS
 
 
 def _read_win_foreground_window() -> tuple[str, int | None]:
-    user32 = ctypes.windll.user32  # type: ignore[attr-defined]
+    user32, _ = _get_win32_apis()
     hwnd = user32.GetForegroundWindow()
     if not hwnd:
         return "", None
@@ -37,8 +89,7 @@ def _read_win_idle_ms() -> int:
 
     info = _LastInputInfo()
     info.cbSize = ctypes.sizeof(_LastInputInfo)
-    user32 = ctypes.windll.user32  # type: ignore[attr-defined]
-    kernel32 = ctypes.windll.kernel32  # type: ignore[attr-defined]
+    user32, kernel32 = _get_win32_apis()
     if not user32.GetLastInputInfo(ctypes.byref(info)):
         return 0
     tick = kernel32.GetTickCount64() & 0xFFFFFFFF
@@ -57,7 +108,7 @@ def _read_win_power() -> tuple[str, int | None]:
         ]
 
     status = _PowerStatus()
-    kernel32 = ctypes.windll.kernel32  # type: ignore[attr-defined]
+    _, kernel32 = _get_win32_apis()
     if not kernel32.GetSystemPowerStatus(ctypes.byref(status)):
         return "unknown", None
     ac_map = {0: "battery", 1: "ac", 255: "unknown"}
@@ -67,19 +118,25 @@ def _read_win_power() -> tuple[str, int | None]:
 
 
 def _read_win_clipboard_text() -> str:
-    user32 = ctypes.windll.user32  # type: ignore[attr-defined]
-    kernel32 = ctypes.windll.kernel32  # type: ignore[attr-defined]
+    user32, kernel32 = _get_win32_apis()
+    if not user32.IsClipboardFormatAvailable(_CF_UNICODETEXT):
+        return ""
     if not user32.OpenClipboard(None):
         return ""
     try:
         handle = user32.GetClipboardData(_CF_UNICODETEXT)
         if not handle:
             return ""
+        size_bytes = int(kernel32.GlobalSize(handle))
+        wchar_size = ctypes.sizeof(ctypes.c_wchar)
+        if size_bytes < wchar_size:
+            return ""
         ptr = kernel32.GlobalLock(handle)
         if not ptr:
             return ""
         try:
-            return ctypes.c_wchar_p(ptr).value or ""
+            max_chars = min(size_bytes // wchar_size, 65_536)
+            return ctypes.wstring_at(ptr, max_chars).split("\x00", 1)[0]
         finally:
             kernel32.GlobalUnlock(handle)
     finally:

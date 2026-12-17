@@ -27,7 +27,12 @@ def _cmd_doctor(cfg: AppConfig) -> int:
             "is_arm64": cfg.is_arm64,
             "python": sys.version.split()[0],
         },
-        "daemon": {"host": cfg.host, "port": cfg.port, "poll_seconds": cfg.poll_seconds},
+        "daemon": {
+            "host": cfg.host,
+            "port": cfg.port,
+            "poll_seconds": cfg.poll_seconds,
+            "compact_seconds": cfg.compact_seconds,
+        },
         "default_privacy": cfg.default_privacy.value,
         "ambient_adapters": hub.describe(),
         "model_drivers": router.list_drivers(),

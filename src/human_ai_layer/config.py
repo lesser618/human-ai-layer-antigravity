@@ -53,6 +53,7 @@ class AppConfig:
     default_privacy: PrivacyTier = PrivacyTier.CLOUD_REDACTED
     os_name: str = field(default_factory=platform.system)
     machine_arch: str = field(default_factory=platform.machine)
+    compact_seconds: float = 15.0
 
     @property
     def is_windows(self) -> bool:
@@ -103,4 +104,5 @@ class AppConfig:
             openai_compat_model=os.environ.get("OPENAI_COMPAT_MODEL", "").strip(),
             model_order=model_order or ("ollama", "gemini", "openai_compat"),
             default_privacy=default_privacy,
+            compact_seconds=max(0.0, float(os.environ.get("HAL_COMPACT_SECONDS", "15.0"))),
         )

@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import logging
 import threading
 import time
 from typing import Any
 
+from .models.base import ModelError
 from .models.router import ModelRouter
-from .privacy import VolatileRingBuffer, sanitize_event
+from .privacy import VolatileRingBuffer, redact_text, sanitize_event
 from .protocol import (
     AgencyLevel,
     AmbientEvent,
@@ -20,6 +22,8 @@ from .protocol import (
     PrivacyTier,
 )
 from .store import CommonGroundStore
+
+_LOG = logging.getLogger(__name__)
 
 _AGENCY_ORDER: tuple[AgencyLevel, ...] = (
     AgencyLevel.INFORM,
@@ -130,6 +134,7 @@ class CognitiveKernel:
         self._recent_files: list[str] = []
         self._clipboard_hash = ""
         self._clipboard_preview = ""
+        self._rolling_summary = ""
         self._updated_at = time.time()
 
     def ingest(self, raw_event: AmbientEvent) -> AmbientEvent | None:
@@ -194,11 +199,28 @@ class CognitiveKernel:
             cognitive_load=self._estimate_load_locked(),
             recent_events=tuple(recent),
             updated_at=self._updated_at,
+            rolling_summary=self._rolling_summary,
         )
 
     def snapshot(self) -> CommonGroundSnapshot:
         with self._lock:
             return self._snapshot_locked()
+
+    def recent_ring_events(self, limit: int = 24) -> list[AmbientEvent]:
+        """Return a thread-safe snapshot of recent volatile ring events."""
+        with self._lock:
+            return self.ring.recent(limit)
+
+    def update_rolling_summary(self, summary: str) -> CommonGroundSnapshot:
+        """Persist a redacted, length-bounded local rolling summary into CommonGround."""
+        cleaned = self.codec.decode_summary(redact_text(summary, max_chars=320), max_chars=240)
+        with self._lock:
+            self._rolling_summary = cleaned
+            self._updated_at = time.time()
+            snap = self._snapshot_locked()
+        if self.store is not None:
+            self.store.save_snapshot(snap)
+        return snap
 
     def handle_intent(self, signal: IntentSignal) -> CognitiveDelta:
         snap = self.snapshot()
@@ -224,3 +246,129 @@ class CognitiveKernel:
             privacy=signal.privacy,
             rationale=rationale,
         )
+
+
+class CommonGroundCompactor:
+    """Background local-only worker condensing VolatileRingBuffer events into rolling_summary."""
+
+    SYSTEM_PROMPT = (
+        "Condense recent ambient events into a concise, factual CommonGround "
+        "rolling summary (at most 2 short sentences). Capture active workspace focus "
+        "and recent activity; omit noise and raw secrets."
+    )
+
+    def __init__(
+        self,
+        kernel: CognitiveKernel,
+        router: ModelRouter | None = None,
+        *,
+        interval_s: float = 15.0,
+        max_events: int = 24,
+        max_tokens: int = 160,
+        timeout_s: float = 15.0,
+        preferred_driver: str = "ollama",
+    ) -> None:
+        self.kernel = kernel
+        self.router = router if router is not None else kernel.router
+        self.interval_s = max(0.01, float(interval_s))
+        self.max_events = max(1, int(max_events))
+        self.max_tokens = max(32, int(max_tokens))
+        self.timeout_s = max(0.5, float(timeout_s))
+        self.preferred_driver = preferred_driver
+        self.compaction_count = 0
+        self.last_error = ""
+        self._last_signature: tuple[str, str, int] | None = None
+        self._compact_lock = threading.Lock()
+        self._stop = threading.Event()
+        self._thread: threading.Thread | None = None
+
+    @property
+    def is_running(self) -> bool:
+        return self._thread is not None and self._thread.is_alive()
+
+    def _build_prompt(self, events: list[AmbientEvent], previous_summary: str) -> str:
+        lines: list[str] = []
+        if previous_summary:
+            lines.append(f"Previous summary: {redact_text(previous_summary, max_chars=240)}")
+        lines.append("Recent ambient events:")
+        for ev in events:
+            cleaned = redact_text(ev.summary, max_chars=160)
+            lines.append(f"- [{ev.source}/{ev.kind}] {cleaned}")
+        return "\n".join(lines)
+
+    def _generate_local_only(self, request: ModelRequest) -> ModelResponse:
+        if request.privacy != PrivacyTier.LOCAL_ONLY:
+            raise ModelError("CommonGroundCompactor requires PrivacyTier.LOCAL_ONLY")
+        response = self.router.generate(request)
+        if not response.is_local:
+            raise ModelError(
+                f"CommonGroundCompactor rejected non-local driver {response.driver!r}"
+            )
+        return response
+
+    def compact_once(self, *, force: bool = False) -> str | None:
+        """Condense recent volatile ring events via a local driver; never hits cloud."""
+        with self._compact_lock:
+            events = self.kernel.recent_ring_events(self.max_events)
+            if not events:
+                return None
+            signature = (events[0].event_id, events[-1].event_id, len(events))
+            current_snap = self.kernel.snapshot()
+            if not force and signature == self._last_signature and current_snap.rolling_summary:
+                return current_snap.rolling_summary
+
+            request = ModelRequest(
+                prompt=self._build_prompt(events, current_snap.rolling_summary),
+                system=self.SYSTEM_PROMPT,
+                privacy=PrivacyTier.LOCAL_ONLY,
+                preferred_driver=self.preferred_driver,
+                max_tokens=self.max_tokens,
+                temperature=0.1,
+                timeout_s=self.timeout_s,
+                metadata={"worker": "common_ground_compactor", "event_count": len(events)},
+            )
+            try:
+                response = self._generate_local_only(request)
+            except ModelError as exc:
+                self.last_error = str(exc)
+                _LOG.debug("CommonGroundCompactor skipped compaction: %s", exc)
+                return None
+
+            if self._thread is not None and self._stop.is_set():
+                return None
+            cleaned = response.text.strip()
+            if not cleaned:
+                return None
+            updated = self.kernel.update_rolling_summary(cleaned)
+            self._last_signature = signature
+            self.compaction_count += 1
+            self.last_error = ""
+            return updated.rolling_summary
+
+    def _run_loop(self) -> None:
+        while not self._stop.wait(self.interval_s):
+            try:
+                self.compact_once()
+            except Exception as exc:
+                self.last_error = str(exc)
+                _LOG.debug("CommonGroundCompactor loop error: %s", exc)
+
+    def start(self) -> None:
+        """Start periodic background compaction thread if not already running."""
+        if self.is_running:
+            return
+        self._stop.clear()
+        self._thread = threading.Thread(
+            target=self._run_loop,
+            name="hal-common-ground-compactor",
+            daemon=True,
+        )
+        self._thread.start()
+
+    def stop(self, timeout_s: float = 2.0) -> None:
+        """Signal background compaction thread to stop and wait for clean exit."""
+        self._stop.set()
+        thread = self._thread
+        if thread is not None and thread.is_alive() and thread is not threading.current_thread():
+            thread.join(timeout=timeout_s)
+        self._thread = None

@@ -101,6 +101,7 @@ class CommonGroundSnapshot:
     cognitive_load: float = 0.5
     recent_events: tuple[dict[str, Any], ...] = ()
     updated_at: float = field(default_factory=time.time)
+    rolling_summary: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -118,6 +119,8 @@ class CommonGroundSnapshot:
             lines.append("recent_files=" + ", ".join(self.recent_files[:6]))
         if self.clipboard_preview:
             lines.append(f"clipboard={self.clipboard_preview}")
+        if self.rolling_summary:
+            lines.append(f"rolling_summary={self.rolling_summary}")
         if self.recent_events:
             lines.append("recent_events:")
             for ev in self.recent_events[-max_events:]:

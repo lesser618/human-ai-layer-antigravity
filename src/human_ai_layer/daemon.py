@@ -13,7 +13,7 @@ from typing import Any
 
 from .ambient.hub import AmbientHub
 from .config import AppConfig
-from .kernel import CognitiveKernel
+from .kernel import CognitiveKernel, CommonGroundCompactor
 from .models.base import ModelError
 from .models.router import ModelRouter
 from .protocol import AgencyLevel, AmbientEvent, IntentSignal, PrivacyTier
@@ -31,12 +31,22 @@ class HalDaemon:
         router: ModelRouter | None = None,
         hub: AmbientHub | None = None,
         store: CommonGroundStore | None = None,
+        compactor: CommonGroundCompactor | None = None,
     ) -> None:
         self.config = config
         self.store = store if store is not None else CommonGroundStore(config.db_path)
         self.router = router if router is not None else ModelRouter.from_config(config)
         self.hub = hub if hub is not None else AmbientHub.from_config(config)
         self.kernel = CognitiveKernel(router=self.router, store=self.store)
+        self.compactor = (
+            compactor
+            if compactor is not None
+            else CommonGroundCompactor(
+                kernel=self.kernel,
+                router=self.router,
+                interval_s=config.compact_seconds,
+            )
+        )
         self.started_at = time.time()
         self._stop = threading.Event()
         self._poll_thread: threading.Thread | None = None
@@ -95,6 +105,7 @@ class HalDaemon:
                             "uptime_s": round(time.time() - daemon.started_at, 2),
                             "adapters": daemon.hub.describe(),
                             "models": daemon.router.list_drivers(),
+                            "compactor_running": daemon.compactor.is_running,
                         },
                     )
                 elif path == "/state":
@@ -154,6 +165,8 @@ class HalDaemon:
     def start_background(self) -> tuple[str, int]:
         """Start daemon loop + HTTP server in background threads (returns bound host, port)."""
         self.poll_once()
+        if self.config.compact_seconds > 0:
+            self.compactor.start()
         self._server = ThreadingHTTPServer(
             (self.config.host, self.config.port), self._make_handler()
         )
@@ -165,6 +178,8 @@ class HalDaemon:
 
     def serve_forever(self) -> None:
         self.poll_once()
+        if self.config.compact_seconds > 0:
+            self.compactor.start()
         self._server = ThreadingHTTPServer(
             (self.config.host, self.config.port), self._make_handler()
         )
@@ -178,6 +193,7 @@ class HalDaemon:
 
     def stop(self) -> None:
         self._stop.set()
+        self.compactor.stop()
         if self._server is not None:
             self._server.shutdown()
             self._server.server_close()
