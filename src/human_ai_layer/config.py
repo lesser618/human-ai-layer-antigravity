@@ -42,6 +42,7 @@ class AppConfig:
     enable_clipboard: bool = True
     enable_window: bool = True
     enable_power: bool = True
+    enable_toast: bool = True
     gemini_api_key: str = ""
     gemini_model: str = "gemini-2.5-flash"
     ollama_host: str = "http://127.0.0.1:11434"
@@ -95,6 +96,7 @@ class AppConfig:
             enable_clipboard=_env_bool("HAL_ENABLE_CLIPBOARD", True),
             enable_window=_env_bool("HAL_ENABLE_WINDOW", True),
             enable_power=_env_bool("HAL_ENABLE_POWER", True),
+            enable_toast=_env_bool("HAL_ENABLE_TOAST", True),
             gemini_api_key=os.environ.get("GEMINI_API_KEY", "").strip(),
             gemini_model=os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip(),
             ollama_host=os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/"),
