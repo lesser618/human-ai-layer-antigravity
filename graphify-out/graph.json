@@ -1,0 +1,3672 @@
+{
+  "edges": [
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/base.py:10",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/base.py",
+      "target": "py:src/human_ai_layer/ambient/base.py::AmbientAdapter"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/filesystem.py:14",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/filesystem.py",
+      "target": "py:src/human_ai_layer/ambient/filesystem.py::FilesystemWatchAdapter"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/hub.py:13",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/hub.py",
+      "target": "py:src/human_ai_layer/ambient/hub.py::AmbientHub"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/system.py:12",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/system.py",
+      "target": "py:src/human_ai_layer/ambient/system.py::SystemTelemetryAdapter"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/win_arm64.py:21",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/win_arm64.py",
+      "target": "py:src/human_ai_layer/ambient/win_arm64.py::_read_win_foreground_window"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/win_arm64.py:34",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/win_arm64.py",
+      "target": "py:src/human_ai_layer/ambient/win_arm64.py::_read_win_idle_ms"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/win_arm64.py:48",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/win_arm64.py",
+      "target": "py:src/human_ai_layer/ambient/win_arm64.py::_read_win_power"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/win_arm64.py:69",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/win_arm64.py",
+      "target": "py:src/human_ai_layer/ambient/win_arm64.py::_read_win_clipboard_text"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/ambient/win_arm64.py:89",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/ambient/win_arm64.py",
+      "target": "py:src/human_ai_layer/ambient/win_arm64.py::WindowsArm64Adapter"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/cli.py:19",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/cli.py",
+      "target": "py:src/human_ai_layer/cli.py::_cmd_doctor"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/cli.py:39",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/cli.py",
+      "target": "py:src/human_ai_layer/cli.py::_cmd_models"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/cli.py:45",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/cli.py",
+      "target": "py:src/human_ai_layer/cli.py::_cmd_ambient"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/cli.py:52",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/cli.py",
+      "target": "py:src/human_ai_layer/cli.py::_cmd_ask"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/cli.py:81",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/cli.py",
+      "target": "py:src/human_ai_layer/cli.py::_cmd_daemon"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/cli.py:91",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/cli.py",
+      "target": "py:src/human_ai_layer/cli.py::build_parser"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/cli.py:111",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/cli.py",
+      "target": "py:src/human_ai_layer/cli.py::main"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/config.py:13",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/config.py",
+      "target": "py:src/human_ai_layer/config.py::load_dotenv"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/config.py:28",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/config.py",
+      "target": "py:src/human_ai_layer/config.py::_env_bool"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/config.py:36",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/config.py",
+      "target": "py:src/human_ai_layer/config.py::AppConfig"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/daemon.py:25",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/daemon.py",
+      "target": "py:src/human_ai_layer/daemon.py::HalDaemon"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/kernel.py:32",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/kernel.py",
+      "target": "py:src/human_ai_layer/kernel.py::_clamp_agency"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/kernel.py:40",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/kernel.py",
+      "target": "py:src/human_ai_layer/kernel.py::AttentionScheduler"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/kernel.py:57",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/kernel.py",
+      "target": "py:src/human_ai_layer/kernel.py::IntentCodec"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/kernel.py:94",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/kernel.py",
+      "target": "py:src/human_ai_layer/kernel.py::AgencyGate"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/kernel.py:109",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/kernel.py",
+      "target": "py:src/human_ai_layer/kernel.py::CognitiveKernel"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/models/base.py:12",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/models/base.py",
+      "target": "py:src/human_ai_layer/models/base.py::ModelError"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/models/base.py:17",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/models/base.py",
+      "target": "py:src/human_ai_layer/models/base.py::ModelCapabilities"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/models/base.py:30",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/models/base.py",
+      "target": "py:src/human_ai_layer/models/base.py::ModelDriver"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/models/gemini.py:14",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/models/gemini.py",
+      "target": "py:src/human_ai_layer/models/gemini.py::GeminiDriver"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/models/mock.py:9",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/models/mock.py",
+      "target": "py:src/human_ai_layer/models/mock.py::MockModelDriver"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/models/ollama.py:14",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/models/ollama.py",
+      "target": "py:src/human_ai_layer/models/ollama.py::OllamaDriver"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/models/openai_compat.py:15",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/models/openai_compat.py",
+      "target": "py:src/human_ai_layer/models/openai_compat.py::_looks_local"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/models/openai_compat.py:20",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/models/openai_compat.py",
+      "target": "py:src/human_ai_layer/models/openai_compat.py::OpenAICompatDriver"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/models/router.py:15",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/models/router.py",
+      "target": "py:src/human_ai_layer/models/router.py::ModelRouter"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/privacy.py:33",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/privacy.py",
+      "target": "py:src/human_ai_layer/privacy.py::redact_text"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/privacy.py:46",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/privacy.py",
+      "target": "py:src/human_ai_layer/privacy.py::is_blocked_window"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/privacy.py:52",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/privacy.py",
+      "target": "py:src/human_ai_layer/privacy.py::hash_text"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/privacy.py:56",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/privacy.py",
+      "target": "py:src/human_ai_layer/privacy.py::sanitize_payload"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/privacy.py:73",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/privacy.py",
+      "target": "py:src/human_ai_layer/privacy.py::sanitize_event"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/privacy.py:92",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/privacy.py",
+      "target": "py:src/human_ai_layer/privacy.py::VolatileRingBuffer"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/protocol.py:12",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/protocol.py",
+      "target": "py:src/human_ai_layer/protocol.py::PrivacyTier"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/protocol.py:20",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/protocol.py",
+      "target": "py:src/human_ai_layer/protocol.py::DeliveryChannel"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/protocol.py:30",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/protocol.py",
+      "target": "py:src/human_ai_layer/protocol.py::AgencyLevel"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/protocol.py:40",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/protocol.py",
+      "target": "py:src/human_ai_layer/protocol.py::AmbientEvent"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/protocol.py:75",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/protocol.py",
+      "target": "py:src/human_ai_layer/protocol.py::IntentSignal"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/protocol.py:90",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/protocol.py",
+      "target": "py:src/human_ai_layer/protocol.py::CommonGroundSnapshot"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/protocol.py:129",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/protocol.py",
+      "target": "py:src/human_ai_layer/protocol.py::ModelRequest"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/protocol.py:143",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/protocol.py",
+      "target": "py:src/human_ai_layer/protocol.py::ModelResponse"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/protocol.py:157",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/protocol.py",
+      "target": "py:src/human_ai_layer/protocol.py::CognitiveDelta"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/store.py:14",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/store.py",
+      "target": "py:src/human_ai_layer/store.py::CommonGroundStore"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_human_ai_layer.py:38",
+      "relation": "DEFINES",
+      "source": "py:tests/test_human_ai_layer.py",
+      "target": "py:tests/test_human_ai_layer.py::_FakeCloudDriver"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_human_ai_layer.py:61",
+      "relation": "DEFINES",
+      "source": "py:tests/test_human_ai_layer.py",
+      "target": "py:tests/test_human_ai_layer.py::TestPrivacyAndRedaction"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_human_ai_layer.py:80",
+      "relation": "DEFINES",
+      "source": "py:tests/test_human_ai_layer.py",
+      "target": "py:tests/test_human_ai_layer.py::TestModelRouter"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_human_ai_layer.py:99",
+      "relation": "DEFINES",
+      "source": "py:tests/test_human_ai_layer.py",
+      "target": "py:tests/test_human_ai_layer.py::TestKernelAndAttention"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_human_ai_layer.py:138",
+      "relation": "DEFINES",
+      "source": "py:tests/test_human_ai_layer.py",
+      "target": "py:tests/test_human_ai_layer.py::TestAmbientAdapters"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_human_ai_layer.py:163",
+      "relation": "DEFINES",
+      "source": "py:tests/test_human_ai_layer.py",
+      "target": "py:tests/test_human_ai_layer.py::TestDaemonHTTP"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/ci_gate.py:32",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/ci_gate.py",
+      "target": "py:tools/devstack/ci_gate.py::_run"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/ci_gate.py:45",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/ci_gate.py",
+      "target": "py:tools/devstack/ci_gate.py::_check_repo_hygiene"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/ci_gate.py:68",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/ci_gate.py",
+      "target": "py:tools/devstack/ci_gate.py::run_all"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/ci_gate.py:152",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/ci_gate.py",
+      "target": "py:tools/devstack/ci_gate.py::main"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:87",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::GateState"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:100",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::GateResult"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:143",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::count_gate_states"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:151",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::overall_passed"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:159",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::aggregate_gate_state"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:179",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::GuardRule"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:245",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::guard_command_check"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:326",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::_find_empty_except_swallowers"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:367",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::_compute_comment_ratio"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:383",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::slop_scan_file"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:504",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::slop_scan_dir"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:631",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::validate_root_cause"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:696",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::validate_tdd_slice"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:799",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::_sha256_file"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:807",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::_reverse_grep_references"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:847",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::safe_delete_plan"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:989",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::ShipEvidenceReceipt"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:1012",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::compute_evidence_sha256"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:1033",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::build_ship_evidence"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:1092",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::run_demo"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:1191",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::_build_arg_parser"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_gates.py:1207",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_gates.py",
+      "target": "py:tools/devstack/dev_stack_gates.py::main"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:74",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::Verdict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:86",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::Severity"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:95",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::UnslopThresholds"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:119",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::UnslopFinding"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:151",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::FunctionMetric"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:177",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::FileAuditReport"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:221",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::DirectoryAuditReport"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:265",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::is_fw_t3_blocked_path"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:278",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::compute_audit_sha256"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:284",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_resolve_thresholds"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:302",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::compute_reader_load_score"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:321",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_summarize_findings"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:332",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_count_tokens"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:357",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_decision_increment"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:372",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::compute_cyclomatic_complexity"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:385",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_walk_nesting_stmts"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:405",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_iter_child_blocks"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:420",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::compute_max_nesting_depth"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:425",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_count_function_statements"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:443",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_is_type_checking_guard"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:451",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_extract_dunder_all_names"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:471",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_collect_annotation_string_refs"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:477",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_collect_function_annotation_refs"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:496",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_collect_referenced_names"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:508",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_record_import_aliases"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:527",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_collect_imports"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:545",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::detect_unused_imports"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:575",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_check_unreachable_block"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:610",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::detect_unreachable_code"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:617",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_strip_leading_docstring"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:628",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_extract_forwarded_call_params"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:652",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_unwrap_single_return_call"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:664",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_expected_signature_params"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:677",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_is_trivial_passthrough_wrapper"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:702",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_is_empty_handler_body"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:719",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::detect_except_antipatterns"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:763",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_audit_functions"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:855",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_build_non_analyzed_report"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:905",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::analyze_python_source"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:1005",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::analyze_file"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:1052",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_discover_python_files"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:1065",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_aggregate_directory_verdict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:1083",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_build_empty_directory_report"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:1126",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_merge_directory_stats"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:1148",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::analyze_directory"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:1285",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::run_demo"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:1334",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::build_arg_parser"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:1384",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::_format_human_summary"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/dev_stack_unslop.py:1403",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/dev_stack_unslop.py",
+      "target": "py:tools/devstack/dev_stack_unslop.py::main"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:76",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::Verdict"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:85",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::_canonical_sha256"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:91",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::extract_reported_model"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:100",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::_report_challenges_implementer"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:112",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::AgentBrief"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:143",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::AgentReport"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:175",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::ValidationResult"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:202",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::CouncilDecision"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:238",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::_check_owned_paths"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:252",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::_check_brief_core_fields"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:269",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::_check_brief_governance"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:288",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::validate_brief"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:323",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::_check_report_against_brief"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:343",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::validate_report"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:394",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::_audit_council_reports"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:423",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::enforce_adversarial_council"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:498",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::run_demo"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:571",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::_build_arg_parser"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/doia_brief_validator.py:589",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/doia_brief_validator.py",
+      "target": "py:tools/devstack/doia_brief_validator.py::main"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:50",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::_is_excluded"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:59",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::_discover_sources"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:74",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::_collect_py_calls"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:88",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::_extract_python_file"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:116",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::_extract_py_top_stmt"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:144",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::_extract_rust_file"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:165",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::_parse_rust_line"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:202",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::_extract_markdown_file"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:228",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::_make_edge"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:246",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::_dedupe_edges"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:258",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::_compute_stats"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:296",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::_build_file_index"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:311",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::build_repo_graph"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:351",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::query_graph"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:371",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::compute_blast_radius"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:418",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::render_graph_report"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:450",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::render_graph_html"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:493",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::write_graphify_outputs"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:510",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::run_demo"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:529",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::_parse_args"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/graphify_repo_map.py:542",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/graphify_repo_map.py",
+      "target": "py:tools/devstack/graphify_repo_map.py::main"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/kepler_worktree_ctl.py:47",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/kepler_worktree_ctl.py",
+      "target": "py:tools/devstack/kepler_worktree_ctl.py::OwnershipCollisionError"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/kepler_worktree_ctl.py:51",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/kepler_worktree_ctl.py",
+      "target": "py:tools/devstack/kepler_worktree_ctl.py::_sanitize_slug"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/kepler_worktree_ctl.py:57",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/kepler_worktree_ctl.py",
+      "target": "py:tools/devstack/kepler_worktree_ctl.py::_normalize_repo_path"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/kepler_worktree_ctl.py:82",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/kepler_worktree_ctl.py",
+      "target": "py:tools/devstack/kepler_worktree_ctl.py::_paths_overlap"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/kepler_worktree_ctl.py:89",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/kepler_worktree_ctl.py",
+      "target": "py:tools/devstack/kepler_worktree_ctl.py::plan_wave_worktrees"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/kepler_worktree_ctl.py:267",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/kepler_worktree_ctl.py",
+      "target": "py:tools/devstack/kepler_worktree_ctl.py::_parse_frontmatter"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/kepler_worktree_ctl.py:295",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/kepler_worktree_ctl.py",
+      "target": "py:tools/devstack/kepler_worktree_ctl.py::_word_count"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/kepler_worktree_ctl.py:299",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/kepler_worktree_ctl.py",
+      "target": "py:tools/devstack/kepler_worktree_ctl.py::lint_agent_configs"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/kepler_worktree_ctl.py:460",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/kepler_worktree_ctl.py",
+      "target": "py:tools/devstack/kepler_worktree_ctl.py::_record_worktree_event"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/kepler_worktree_ctl.py:486",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/kepler_worktree_ctl.py",
+      "target": "py:tools/devstack/kepler_worktree_ctl.py::_run_git"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/kepler_worktree_ctl.py:496",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/kepler_worktree_ctl.py",
+      "target": "py:tools/devstack/kepler_worktree_ctl.py::_default_demo_tasks"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/kepler_worktree_ctl.py:513",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/kepler_worktree_ctl.py",
+      "target": "py:tools/devstack/kepler_worktree_ctl.py::verify_worktree_lifecycle"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/kepler_worktree_ctl.py:613",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/kepler_worktree_ctl.py",
+      "target": "py:tools/devstack/kepler_worktree_ctl.py::main"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:235",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::WorkItemValidation"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:261",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::RoutingDecision"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:289",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::OutcomeRecord"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:323",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::OutcomeSummary"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:357",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::GuardDecision"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:388",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::_assert_not_vault_db"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:397",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::_open_db"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:410",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::normalize_quota_regime"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:425",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::_validate_threat_model_value"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:447",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::_check_ai_surface_threat_model"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:461",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::validate_work_item"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:510",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::_step_up_tier"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:519",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::_extract_shape_tier_stats"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:536",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::route_task_shape"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:586",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::record_outcome"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:663",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::_new_bucket"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:676",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::_accumulate_bucket"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:692",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::_finalize_buckets"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:712",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::summarize_outcomes"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:751",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::_verify_escalation_token"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:770",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::safo_guard"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:842",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::run_demo"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:850",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::_execute_demo_with_db"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:923",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::_build_parser"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tools/devstack/safo_board_router.py:946",
+      "relation": "DEFINES",
+      "source": "py:tools/devstack/safo_board_router.py",
+      "target": "py:tools/devstack/safo_board_router.py::main"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agent/rules/00-human-ai-layer.md:8",
+      "relation": "DOCUMENTS",
+      "source": "md:.agent/rules/00-human-ai-layer.md",
+      "target": "md:AGENTS.md"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agent/workflows/doia-review.md:7",
+      "relation": "DOCUMENTS",
+      "source": "md:.agent/workflows/doia-review.md",
+      "target": "md:.agents/agents/qc-auditor.md"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agent/workflows/seven-stack-ci.md:12",
+      "relation": "DOCUMENTS",
+      "source": "md:.agent/workflows/seven-stack-ci.md",
+      "target": "py:tools/devstack/dev_stack_unslop.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/agents/shadow-partner.md:11",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/agents/shadow-partner.md",
+      "target": "py:src/human_ai_layer/protocol.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/agents/shadow-partner.md:11",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/agents/shadow-partner.md",
+      "target": "py:src/human_ai_layer/kernel.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/agents/shadow-partner.md:11",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/agents/shadow-partner.md",
+      "target": "py:src/human_ai_layer/models/router.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave1_brief.md:15",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave1_brief.md",
+      "target": "py:src/human_ai_layer/kernel.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave1_brief.md:15",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave1_brief.md",
+      "target": "py:src/human_ai_layer/protocol.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave1_brief.md:15",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave1_brief.md",
+      "target": "py:src/human_ai_layer/daemon.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave1_brief.md:17",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave1_brief.md",
+      "target": "py:tests/test_human_ai_layer.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/kepler_wave1_brief.md:15",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/kepler_wave1_brief.md",
+      "target": "py:src/human_ai_layer/kernel.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/kepler_wave1_brief.md:15",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/kepler_wave1_brief.md",
+      "target": "py:src/human_ai_layer/protocol.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/kepler_wave1_brief.md:15",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/kepler_wave1_brief.md",
+      "target": "py:src/human_ai_layer/daemon.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/kepler_wave1_brief.md:16",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/kepler_wave1_brief.md",
+      "target": "py:tools/devstack/dev_stack_unslop.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/kepler_wave1_brief.md:17",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/kepler_wave1_brief.md",
+      "target": "py:tests/test_human_ai_layer.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/skills/gstack-ship-guard/SKILL.md:25",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/skills/gstack-ship-guard/SKILL.md",
+      "target": "py:tools/devstack/dev_stack_gates.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/skills/mstack-verify-gate/SKILL.md:22",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/skills/mstack-verify-gate/SKILL.md",
+      "target": "py:tools/devstack/dev_stack_gates.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/skills/pstack-poteto-mode/SKILL.md:19",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/skills/pstack-poteto-mode/SKILL.md",
+      "target": "md:AGENTS.md"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".github/copilot-instructions.md:3",
+      "relation": "DOCUMENTS",
+      "source": "md:.github/copilot-instructions.md",
+      "target": "md:AGENTS.md"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": "AGENTS.md:7",
+      "relation": "DOCUMENTS",
+      "source": "md:AGENTS.md",
+      "target": "py:tools/devstack/kepler_worktree_ctl.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": "ANTIGRAVITY_HANDOFF.md:31",
+      "relation": "DOCUMENTS",
+      "source": "md:ANTIGRAVITY_HANDOFF.md",
+      "target": "md:.agent/rules/00-human-ai-layer.md"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": "ANTIGRAVITY_HANDOFF.md:31",
+      "relation": "DOCUMENTS",
+      "source": "md:ANTIGRAVITY_HANDOFF.md",
+      "target": "md:AGENTS.md"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": "ANTIGRAVITY_HANDOFF.md:38",
+      "relation": "DOCUMENTS",
+      "source": "md:ANTIGRAVITY_HANDOFF.md",
+      "target": "md:.agents/briefs/antigravity_wave1_brief.md"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": "ANTIGRAVITY_HANDOFF.md:41",
+      "relation": "DOCUMENTS",
+      "source": "md:ANTIGRAVITY_HANDOFF.md",
+      "target": "py:tools/devstack/graphify_repo_map.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": "CLAUDE.md:3",
+      "relation": "DOCUMENTS",
+      "source": "md:CLAUDE.md",
+      "target": "md:AGENTS.md"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": "KEPLER_HANDOFF.md:44",
+      "relation": "DOCUMENTS",
+      "source": "md:KEPLER_HANDOFF.md",
+      "target": "py:tools/devstack/graphify_repo_map.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": "KEPLER_HANDOFF.md:51",
+      "relation": "DOCUMENTS",
+      "source": "md:KEPLER_HANDOFF.md",
+      "target": "md:AGENTS.md"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": "README.md:8",
+      "relation": "DOCUMENTS",
+      "source": "md:README.md",
+      "target": "md:KEPLER_HANDOFF.md"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": "README.md:8",
+      "relation": "DOCUMENTS",
+      "source": "md:README.md",
+      "target": "md:AGENTS.md"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": "docs/ARCHITECTURE.md:29",
+      "relation": "DOCUMENTS",
+      "source": "md:docs/ARCHITECTURE.md",
+      "target": "py:src/human_ai_layer/store.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": "docs/ARCHITECTURE.md:29",
+      "relation": "DOCUMENTS",
+      "source": "md:docs/ARCHITECTURE.md",
+      "target": "py:src/human_ai_layer/kernel.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": "docs/ARCHITECTURE.md:35",
+      "relation": "DOCUMENTS",
+      "source": "md:docs/ARCHITECTURE.md",
+      "target": "py:src/human_ai_layer/models/router.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": "docs/ARCHITECTURE.md:47",
+      "relation": "DOCUMENTS",
+      "source": "md:docs/ARCHITECTURE.md",
+      "target": "py:src/human_ai_layer/models/base.py"
+    }
+  ],
+  "graphify_version": "0.1.0-pcos-stdlib",
+  "nodes": [
+    {
+      "file": "src/human_ai_layer/__init__.py",
+      "id": "py:src/human_ai_layer/__init__.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "__init__"
+    },
+    {
+      "file": "src/human_ai_layer/__main__.py",
+      "id": "py:src/human_ai_layer/__main__.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "__main__"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/__init__.py",
+      "id": "py:src/human_ai_layer/ambient/__init__.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "__init__"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/base.py",
+      "id": "py:src/human_ai_layer/ambient/base.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "base"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/base.py",
+      "id": "py:src/human_ai_layer/ambient/base.py::AmbientAdapter",
+      "kind": "class",
+      "line": 10,
+      "name": "AmbientAdapter"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/filesystem.py",
+      "id": "py:src/human_ai_layer/ambient/filesystem.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "filesystem"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/filesystem.py",
+      "id": "py:src/human_ai_layer/ambient/filesystem.py::FilesystemWatchAdapter",
+      "kind": "class",
+      "line": 14,
+      "name": "FilesystemWatchAdapter"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/hub.py",
+      "id": "py:src/human_ai_layer/ambient/hub.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "hub"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/hub.py",
+      "id": "py:src/human_ai_layer/ambient/hub.py::AmbientHub",
+      "kind": "class",
+      "line": 13,
+      "name": "AmbientHub"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/system.py",
+      "id": "py:src/human_ai_layer/ambient/system.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "system"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/system.py",
+      "id": "py:src/human_ai_layer/ambient/system.py::SystemTelemetryAdapter",
+      "kind": "class",
+      "line": 12,
+      "name": "SystemTelemetryAdapter"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/win_arm64.py",
+      "id": "py:src/human_ai_layer/ambient/win_arm64.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "win_arm64"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/win_arm64.py",
+      "id": "py:src/human_ai_layer/ambient/win_arm64.py::_read_win_foreground_window",
+      "kind": "function",
+      "line": 21,
+      "name": "_read_win_foreground_window"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/win_arm64.py",
+      "id": "py:src/human_ai_layer/ambient/win_arm64.py::_read_win_idle_ms",
+      "kind": "function",
+      "line": 34,
+      "name": "_read_win_idle_ms"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/win_arm64.py",
+      "id": "py:src/human_ai_layer/ambient/win_arm64.py::_read_win_power",
+      "kind": "function",
+      "line": 48,
+      "name": "_read_win_power"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/win_arm64.py",
+      "id": "py:src/human_ai_layer/ambient/win_arm64.py::_read_win_clipboard_text",
+      "kind": "function",
+      "line": 69,
+      "name": "_read_win_clipboard_text"
+    },
+    {
+      "file": "src/human_ai_layer/ambient/win_arm64.py",
+      "id": "py:src/human_ai_layer/ambient/win_arm64.py::WindowsArm64Adapter",
+      "kind": "class",
+      "line": 89,
+      "name": "WindowsArm64Adapter"
+    },
+    {
+      "file": "src/human_ai_layer/cli.py",
+      "id": "py:src/human_ai_layer/cli.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "cli"
+    },
+    {
+      "file": "src/human_ai_layer/cli.py",
+      "id": "py:src/human_ai_layer/cli.py::_cmd_doctor",
+      "kind": "function",
+      "line": 19,
+      "name": "_cmd_doctor"
+    },
+    {
+      "file": "src/human_ai_layer/cli.py",
+      "id": "py:src/human_ai_layer/cli.py::_cmd_models",
+      "kind": "function",
+      "line": 39,
+      "name": "_cmd_models"
+    },
+    {
+      "file": "src/human_ai_layer/cli.py",
+      "id": "py:src/human_ai_layer/cli.py::_cmd_ambient",
+      "kind": "function",
+      "line": 45,
+      "name": "_cmd_ambient"
+    },
+    {
+      "file": "src/human_ai_layer/cli.py",
+      "id": "py:src/human_ai_layer/cli.py::_cmd_ask",
+      "kind": "function",
+      "line": 52,
+      "name": "_cmd_ask"
+    },
+    {
+      "file": "src/human_ai_layer/cli.py",
+      "id": "py:src/human_ai_layer/cli.py::_cmd_daemon",
+      "kind": "function",
+      "line": 81,
+      "name": "_cmd_daemon"
+    },
+    {
+      "file": "src/human_ai_layer/cli.py",
+      "id": "py:src/human_ai_layer/cli.py::build_parser",
+      "kind": "function",
+      "line": 91,
+      "name": "build_parser"
+    },
+    {
+      "file": "src/human_ai_layer/cli.py",
+      "id": "py:src/human_ai_layer/cli.py::main",
+      "kind": "function",
+      "line": 111,
+      "name": "main"
+    },
+    {
+      "file": "src/human_ai_layer/config.py",
+      "id": "py:src/human_ai_layer/config.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "config"
+    },
+    {
+      "file": "src/human_ai_layer/config.py",
+      "id": "py:src/human_ai_layer/config.py::load_dotenv",
+      "kind": "function",
+      "line": 13,
+      "name": "load_dotenv"
+    },
+    {
+      "file": "src/human_ai_layer/config.py",
+      "id": "py:src/human_ai_layer/config.py::_env_bool",
+      "kind": "function",
+      "line": 28,
+      "name": "_env_bool"
+    },
+    {
+      "file": "src/human_ai_layer/config.py",
+      "id": "py:src/human_ai_layer/config.py::AppConfig",
+      "kind": "class",
+      "line": 36,
+      "name": "AppConfig"
+    },
+    {
+      "file": "src/human_ai_layer/daemon.py",
+      "id": "py:src/human_ai_layer/daemon.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "daemon"
+    },
+    {
+      "file": "src/human_ai_layer/daemon.py",
+      "id": "py:src/human_ai_layer/daemon.py::HalDaemon",
+      "kind": "class",
+      "line": 25,
+      "name": "HalDaemon"
+    },
+    {
+      "file": "src/human_ai_layer/kernel.py",
+      "id": "py:src/human_ai_layer/kernel.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "kernel"
+    },
+    {
+      "file": "src/human_ai_layer/kernel.py",
+      "id": "py:src/human_ai_layer/kernel.py::_clamp_agency",
+      "kind": "function",
+      "line": 32,
+      "name": "_clamp_agency"
+    },
+    {
+      "file": "src/human_ai_layer/kernel.py",
+      "id": "py:src/human_ai_layer/kernel.py::AttentionScheduler",
+      "kind": "class",
+      "line": 40,
+      "name": "AttentionScheduler"
+    },
+    {
+      "file": "src/human_ai_layer/kernel.py",
+      "id": "py:src/human_ai_layer/kernel.py::IntentCodec",
+      "kind": "class",
+      "line": 57,
+      "name": "IntentCodec"
+    },
+    {
+      "file": "src/human_ai_layer/kernel.py",
+      "id": "py:src/human_ai_layer/kernel.py::AgencyGate",
+      "kind": "class",
+      "line": 94,
+      "name": "AgencyGate"
+    },
+    {
+      "file": "src/human_ai_layer/kernel.py",
+      "id": "py:src/human_ai_layer/kernel.py::CognitiveKernel",
+      "kind": "class",
+      "line": 109,
+      "name": "CognitiveKernel"
+    },
+    {
+      "file": "src/human_ai_layer/models/__init__.py",
+      "id": "py:src/human_ai_layer/models/__init__.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "__init__"
+    },
+    {
+      "file": "src/human_ai_layer/models/base.py",
+      "id": "py:src/human_ai_layer/models/base.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "base"
+    },
+    {
+      "file": "src/human_ai_layer/models/base.py",
+      "id": "py:src/human_ai_layer/models/base.py::ModelError",
+      "kind": "class",
+      "line": 12,
+      "name": "ModelError"
+    },
+    {
+      "file": "src/human_ai_layer/models/base.py",
+      "id": "py:src/human_ai_layer/models/base.py::ModelCapabilities",
+      "kind": "class",
+      "line": 17,
+      "name": "ModelCapabilities"
+    },
+    {
+      "file": "src/human_ai_layer/models/base.py",
+      "id": "py:src/human_ai_layer/models/base.py::ModelDriver",
+      "kind": "class",
+      "line": 30,
+      "name": "ModelDriver"
+    },
+    {
+      "file": "src/human_ai_layer/models/gemini.py",
+      "id": "py:src/human_ai_layer/models/gemini.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "gemini"
+    },
+    {
+      "file": "src/human_ai_layer/models/gemini.py",
+      "id": "py:src/human_ai_layer/models/gemini.py::GeminiDriver",
+      "kind": "class",
+      "line": 14,
+      "name": "GeminiDriver"
+    },
+    {
+      "file": "src/human_ai_layer/models/mock.py",
+      "id": "py:src/human_ai_layer/models/mock.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "mock"
+    },
+    {
+      "file": "src/human_ai_layer/models/mock.py",
+      "id": "py:src/human_ai_layer/models/mock.py::MockModelDriver",
+      "kind": "class",
+      "line": 9,
+      "name": "MockModelDriver"
+    },
+    {
+      "file": "src/human_ai_layer/models/ollama.py",
+      "id": "py:src/human_ai_layer/models/ollama.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "ollama"
+    },
+    {
+      "file": "src/human_ai_layer/models/ollama.py",
+      "id": "py:src/human_ai_layer/models/ollama.py::OllamaDriver",
+      "kind": "class",
+      "line": 14,
+      "name": "OllamaDriver"
+    },
+    {
+      "file": "src/human_ai_layer/models/openai_compat.py",
+      "id": "py:src/human_ai_layer/models/openai_compat.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "openai_compat"
+    },
+    {
+      "file": "src/human_ai_layer/models/openai_compat.py",
+      "id": "py:src/human_ai_layer/models/openai_compat.py::_looks_local",
+      "kind": "function",
+      "line": 15,
+      "name": "_looks_local"
+    },
+    {
+      "file": "src/human_ai_layer/models/openai_compat.py",
+      "id": "py:src/human_ai_layer/models/openai_compat.py::OpenAICompatDriver",
+      "kind": "class",
+      "line": 20,
+      "name": "OpenAICompatDriver"
+    },
+    {
+      "file": "src/human_ai_layer/models/router.py",
+      "id": "py:src/human_ai_layer/models/router.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "router"
+    },
+    {
+      "file": "src/human_ai_layer/models/router.py",
+      "id": "py:src/human_ai_layer/models/router.py::ModelRouter",
+      "kind": "class",
+      "line": 15,
+      "name": "ModelRouter"
+    },
+    {
+      "file": "src/human_ai_layer/privacy.py",
+      "id": "py:src/human_ai_layer/privacy.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "privacy"
+    },
+    {
+      "file": "src/human_ai_layer/privacy.py",
+      "id": "py:src/human_ai_layer/privacy.py::redact_text",
+      "kind": "function",
+      "line": 33,
+      "name": "redact_text"
+    },
+    {
+      "file": "src/human_ai_layer/privacy.py",
+      "id": "py:src/human_ai_layer/privacy.py::is_blocked_window",
+      "kind": "function",
+      "line": 46,
+      "name": "is_blocked_window"
+    },
+    {
+      "file": "src/human_ai_layer/privacy.py",
+      "id": "py:src/human_ai_layer/privacy.py::hash_text",
+      "kind": "function",
+      "line": 52,
+      "name": "hash_text"
+    },
+    {
+      "file": "src/human_ai_layer/privacy.py",
+      "id": "py:src/human_ai_layer/privacy.py::sanitize_payload",
+      "kind": "function",
+      "line": 56,
+      "name": "sanitize_payload"
+    },
+    {
+      "file": "src/human_ai_layer/privacy.py",
+      "id": "py:src/human_ai_layer/privacy.py::sanitize_event",
+      "kind": "function",
+      "line": 73,
+      "name": "sanitize_event"
+    },
+    {
+      "file": "src/human_ai_layer/privacy.py",
+      "id": "py:src/human_ai_layer/privacy.py::VolatileRingBuffer",
+      "kind": "class",
+      "line": 92,
+      "name": "VolatileRingBuffer"
+    },
+    {
+      "file": "src/human_ai_layer/protocol.py",
+      "id": "py:src/human_ai_layer/protocol.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "protocol"
+    },
+    {
+      "file": "src/human_ai_layer/protocol.py",
+      "id": "py:src/human_ai_layer/protocol.py::PrivacyTier",
+      "kind": "class",
+      "line": 12,
+      "name": "PrivacyTier"
+    },
+    {
+      "file": "src/human_ai_layer/protocol.py",
+      "id": "py:src/human_ai_layer/protocol.py::DeliveryChannel",
+      "kind": "class",
+      "line": 20,
+      "name": "DeliveryChannel"
+    },
+    {
+      "file": "src/human_ai_layer/protocol.py",
+      "id": "py:src/human_ai_layer/protocol.py::AgencyLevel",
+      "kind": "class",
+      "line": 30,
+      "name": "AgencyLevel"
+    },
+    {
+      "file": "src/human_ai_layer/protocol.py",
+      "id": "py:src/human_ai_layer/protocol.py::AmbientEvent",
+      "kind": "class",
+      "line": 40,
+      "name": "AmbientEvent"
+    },
+    {
+      "file": "src/human_ai_layer/protocol.py",
+      "id": "py:src/human_ai_layer/protocol.py::IntentSignal",
+      "kind": "class",
+      "line": 75,
+      "name": "IntentSignal"
+    },
+    {
+      "file": "src/human_ai_layer/protocol.py",
+      "id": "py:src/human_ai_layer/protocol.py::CommonGroundSnapshot",
+      "kind": "class",
+      "line": 90,
+      "name": "CommonGroundSnapshot"
+    },
+    {
+      "file": "src/human_ai_layer/protocol.py",
+      "id": "py:src/human_ai_layer/protocol.py::ModelRequest",
+      "kind": "class",
+      "line": 129,
+      "name": "ModelRequest"
+    },
+    {
+      "file": "src/human_ai_layer/protocol.py",
+      "id": "py:src/human_ai_layer/protocol.py::ModelResponse",
+      "kind": "class",
+      "line": 143,
+      "name": "ModelResponse"
+    },
+    {
+      "file": "src/human_ai_layer/protocol.py",
+      "id": "py:src/human_ai_layer/protocol.py::CognitiveDelta",
+      "kind": "class",
+      "line": 157,
+      "name": "CognitiveDelta"
+    },
+    {
+      "file": "src/human_ai_layer/store.py",
+      "id": "py:src/human_ai_layer/store.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "store"
+    },
+    {
+      "file": "src/human_ai_layer/store.py",
+      "id": "py:src/human_ai_layer/store.py::CommonGroundStore",
+      "kind": "class",
+      "line": 14,
+      "name": "CommonGroundStore"
+    },
+    {
+      "file": "tests/test_human_ai_layer.py",
+      "id": "py:tests/test_human_ai_layer.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "test_human_ai_layer"
+    },
+    {
+      "file": "tests/test_human_ai_layer.py",
+      "id": "py:tests/test_human_ai_layer.py::_FakeCloudDriver",
+      "kind": "class",
+      "line": 38,
+      "name": "_FakeCloudDriver"
+    },
+    {
+      "file": "tests/test_human_ai_layer.py",
+      "id": "py:tests/test_human_ai_layer.py::TestPrivacyAndRedaction",
+      "kind": "class",
+      "line": 61,
+      "name": "TestPrivacyAndRedaction"
+    },
+    {
+      "file": "tests/test_human_ai_layer.py",
+      "id": "py:tests/test_human_ai_layer.py::TestModelRouter",
+      "kind": "class",
+      "line": 80,
+      "name": "TestModelRouter"
+    },
+    {
+      "file": "tests/test_human_ai_layer.py",
+      "id": "py:tests/test_human_ai_layer.py::TestKernelAndAttention",
+      "kind": "class",
+      "line": 99,
+      "name": "TestKernelAndAttention"
+    },
+    {
+      "file": "tests/test_human_ai_layer.py",
+      "id": "py:tests/test_human_ai_layer.py::TestAmbientAdapters",
+      "kind": "class",
+      "line": 138,
+      "name": "TestAmbientAdapters"
+    },
+    {
+      "file": "tests/test_human_ai_layer.py",
+      "id": "py:tests/test_human_ai_layer.py::TestDaemonHTTP",
+      "kind": "class",
+      "line": 163,
+      "name": "TestDaemonHTTP"
+    },
+    {
+      "file": "tools/devstack/ci_gate.py",
+      "id": "py:tools/devstack/ci_gate.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "ci_gate"
+    },
+    {
+      "file": "tools/devstack/ci_gate.py",
+      "id": "py:tools/devstack/ci_gate.py::_run",
+      "kind": "function",
+      "line": 32,
+      "name": "_run"
+    },
+    {
+      "file": "tools/devstack/ci_gate.py",
+      "id": "py:tools/devstack/ci_gate.py::_check_repo_hygiene",
+      "kind": "function",
+      "line": 45,
+      "name": "_check_repo_hygiene"
+    },
+    {
+      "file": "tools/devstack/ci_gate.py",
+      "id": "py:tools/devstack/ci_gate.py::run_all",
+      "kind": "function",
+      "line": 68,
+      "name": "run_all"
+    },
+    {
+      "file": "tools/devstack/ci_gate.py",
+      "id": "py:tools/devstack/ci_gate.py::main",
+      "kind": "function",
+      "line": 152,
+      "name": "main"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "dev_stack_gates"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::GateState",
+      "kind": "class",
+      "line": 87,
+      "name": "GateState"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::GateResult",
+      "kind": "class",
+      "line": 100,
+      "name": "GateResult"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::count_gate_states",
+      "kind": "function",
+      "line": 143,
+      "name": "count_gate_states"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::overall_passed",
+      "kind": "function",
+      "line": 151,
+      "name": "overall_passed"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::aggregate_gate_state",
+      "kind": "function",
+      "line": 159,
+      "name": "aggregate_gate_state"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::GuardRule",
+      "kind": "class",
+      "line": 179,
+      "name": "GuardRule"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::guard_command_check",
+      "kind": "function",
+      "line": 245,
+      "name": "guard_command_check"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::_find_empty_except_swallowers",
+      "kind": "function",
+      "line": 326,
+      "name": "_find_empty_except_swallowers"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::_compute_comment_ratio",
+      "kind": "function",
+      "line": 367,
+      "name": "_compute_comment_ratio"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::slop_scan_file",
+      "kind": "function",
+      "line": 383,
+      "name": "slop_scan_file"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::slop_scan_dir",
+      "kind": "function",
+      "line": 504,
+      "name": "slop_scan_dir"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::validate_root_cause",
+      "kind": "function",
+      "line": 631,
+      "name": "validate_root_cause"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::validate_tdd_slice",
+      "kind": "function",
+      "line": 696,
+      "name": "validate_tdd_slice"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::_sha256_file",
+      "kind": "function",
+      "line": 799,
+      "name": "_sha256_file"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::_reverse_grep_references",
+      "kind": "function",
+      "line": 807,
+      "name": "_reverse_grep_references"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::safe_delete_plan",
+      "kind": "function",
+      "line": 847,
+      "name": "safe_delete_plan"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::ShipEvidenceReceipt",
+      "kind": "class",
+      "line": 989,
+      "name": "ShipEvidenceReceipt"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::compute_evidence_sha256",
+      "kind": "function",
+      "line": 1012,
+      "name": "compute_evidence_sha256"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::build_ship_evidence",
+      "kind": "function",
+      "line": 1033,
+      "name": "build_ship_evidence"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::run_demo",
+      "kind": "function",
+      "line": 1092,
+      "name": "run_demo"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::_build_arg_parser",
+      "kind": "function",
+      "line": 1191,
+      "name": "_build_arg_parser"
+    },
+    {
+      "file": "tools/devstack/dev_stack_gates.py",
+      "id": "py:tools/devstack/dev_stack_gates.py::main",
+      "kind": "function",
+      "line": 1207,
+      "name": "main"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "dev_stack_unslop"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::Verdict",
+      "kind": "class",
+      "line": 74,
+      "name": "Verdict"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::Severity",
+      "kind": "class",
+      "line": 86,
+      "name": "Severity"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::UnslopThresholds",
+      "kind": "class",
+      "line": 95,
+      "name": "UnslopThresholds"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::UnslopFinding",
+      "kind": "class",
+      "line": 119,
+      "name": "UnslopFinding"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::FunctionMetric",
+      "kind": "class",
+      "line": 151,
+      "name": "FunctionMetric"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::FileAuditReport",
+      "kind": "class",
+      "line": 177,
+      "name": "FileAuditReport"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::DirectoryAuditReport",
+      "kind": "class",
+      "line": 221,
+      "name": "DirectoryAuditReport"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::is_fw_t3_blocked_path",
+      "kind": "function",
+      "line": 265,
+      "name": "is_fw_t3_blocked_path"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::compute_audit_sha256",
+      "kind": "function",
+      "line": 278,
+      "name": "compute_audit_sha256"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_resolve_thresholds",
+      "kind": "function",
+      "line": 284,
+      "name": "_resolve_thresholds"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::compute_reader_load_score",
+      "kind": "function",
+      "line": 302,
+      "name": "compute_reader_load_score"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_summarize_findings",
+      "kind": "function",
+      "line": 321,
+      "name": "_summarize_findings"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_count_tokens",
+      "kind": "function",
+      "line": 332,
+      "name": "_count_tokens"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_decision_increment",
+      "kind": "function",
+      "line": 357,
+      "name": "_decision_increment"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::compute_cyclomatic_complexity",
+      "kind": "function",
+      "line": 372,
+      "name": "compute_cyclomatic_complexity"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_walk_nesting_stmts",
+      "kind": "function",
+      "line": 385,
+      "name": "_walk_nesting_stmts"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_iter_child_blocks",
+      "kind": "function",
+      "line": 405,
+      "name": "_iter_child_blocks"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::compute_max_nesting_depth",
+      "kind": "function",
+      "line": 420,
+      "name": "compute_max_nesting_depth"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_count_function_statements",
+      "kind": "function",
+      "line": 425,
+      "name": "_count_function_statements"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_is_type_checking_guard",
+      "kind": "function",
+      "line": 443,
+      "name": "_is_type_checking_guard"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_extract_dunder_all_names",
+      "kind": "function",
+      "line": 451,
+      "name": "_extract_dunder_all_names"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_collect_annotation_string_refs",
+      "kind": "function",
+      "line": 471,
+      "name": "_collect_annotation_string_refs"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_collect_function_annotation_refs",
+      "kind": "function",
+      "line": 477,
+      "name": "_collect_function_annotation_refs"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_collect_referenced_names",
+      "kind": "function",
+      "line": 496,
+      "name": "_collect_referenced_names"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_record_import_aliases",
+      "kind": "function",
+      "line": 508,
+      "name": "_record_import_aliases"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_collect_imports",
+      "kind": "function",
+      "line": 527,
+      "name": "_collect_imports"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::detect_unused_imports",
+      "kind": "function",
+      "line": 545,
+      "name": "detect_unused_imports"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_check_unreachable_block",
+      "kind": "function",
+      "line": 575,
+      "name": "_check_unreachable_block"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::detect_unreachable_code",
+      "kind": "function",
+      "line": 610,
+      "name": "detect_unreachable_code"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_strip_leading_docstring",
+      "kind": "function",
+      "line": 617,
+      "name": "_strip_leading_docstring"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_extract_forwarded_call_params",
+      "kind": "function",
+      "line": 628,
+      "name": "_extract_forwarded_call_params"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_unwrap_single_return_call",
+      "kind": "function",
+      "line": 652,
+      "name": "_unwrap_single_return_call"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_expected_signature_params",
+      "kind": "function",
+      "line": 664,
+      "name": "_expected_signature_params"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_is_trivial_passthrough_wrapper",
+      "kind": "function",
+      "line": 677,
+      "name": "_is_trivial_passthrough_wrapper"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_is_empty_handler_body",
+      "kind": "function",
+      "line": 702,
+      "name": "_is_empty_handler_body"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::detect_except_antipatterns",
+      "kind": "function",
+      "line": 719,
+      "name": "detect_except_antipatterns"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_audit_functions",
+      "kind": "function",
+      "line": 763,
+      "name": "_audit_functions"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_build_non_analyzed_report",
+      "kind": "function",
+      "line": 855,
+      "name": "_build_non_analyzed_report"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::analyze_python_source",
+      "kind": "function",
+      "line": 905,
+      "name": "analyze_python_source"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::analyze_file",
+      "kind": "function",
+      "line": 1005,
+      "name": "analyze_file"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_discover_python_files",
+      "kind": "function",
+      "line": 1052,
+      "name": "_discover_python_files"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_aggregate_directory_verdict",
+      "kind": "function",
+      "line": 1065,
+      "name": "_aggregate_directory_verdict"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_build_empty_directory_report",
+      "kind": "function",
+      "line": 1083,
+      "name": "_build_empty_directory_report"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_merge_directory_stats",
+      "kind": "function",
+      "line": 1126,
+      "name": "_merge_directory_stats"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::analyze_directory",
+      "kind": "function",
+      "line": 1148,
+      "name": "analyze_directory"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::run_demo",
+      "kind": "function",
+      "line": 1285,
+      "name": "run_demo"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::build_arg_parser",
+      "kind": "function",
+      "line": 1334,
+      "name": "build_arg_parser"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::_format_human_summary",
+      "kind": "function",
+      "line": 1384,
+      "name": "_format_human_summary"
+    },
+    {
+      "file": "tools/devstack/dev_stack_unslop.py",
+      "id": "py:tools/devstack/dev_stack_unslop.py::main",
+      "kind": "function",
+      "line": 1403,
+      "name": "main"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "doia_brief_validator"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::Verdict",
+      "kind": "class",
+      "line": 76,
+      "name": "Verdict"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::_canonical_sha256",
+      "kind": "function",
+      "line": 85,
+      "name": "_canonical_sha256"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::extract_reported_model",
+      "kind": "function",
+      "line": 91,
+      "name": "extract_reported_model"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::_report_challenges_implementer",
+      "kind": "function",
+      "line": 100,
+      "name": "_report_challenges_implementer"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::AgentBrief",
+      "kind": "class",
+      "line": 112,
+      "name": "AgentBrief"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::AgentReport",
+      "kind": "class",
+      "line": 143,
+      "name": "AgentReport"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::ValidationResult",
+      "kind": "class",
+      "line": 175,
+      "name": "ValidationResult"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::CouncilDecision",
+      "kind": "class",
+      "line": 202,
+      "name": "CouncilDecision"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::_check_owned_paths",
+      "kind": "function",
+      "line": 238,
+      "name": "_check_owned_paths"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::_check_brief_core_fields",
+      "kind": "function",
+      "line": 252,
+      "name": "_check_brief_core_fields"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::_check_brief_governance",
+      "kind": "function",
+      "line": 269,
+      "name": "_check_brief_governance"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::validate_brief",
+      "kind": "function",
+      "line": 288,
+      "name": "validate_brief"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::_check_report_against_brief",
+      "kind": "function",
+      "line": 323,
+      "name": "_check_report_against_brief"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::validate_report",
+      "kind": "function",
+      "line": 343,
+      "name": "validate_report"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::_audit_council_reports",
+      "kind": "function",
+      "line": 394,
+      "name": "_audit_council_reports"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::enforce_adversarial_council",
+      "kind": "function",
+      "line": 423,
+      "name": "enforce_adversarial_council"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::run_demo",
+      "kind": "function",
+      "line": 498,
+      "name": "run_demo"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::_build_arg_parser",
+      "kind": "function",
+      "line": 571,
+      "name": "_build_arg_parser"
+    },
+    {
+      "file": "tools/devstack/doia_brief_validator.py",
+      "id": "py:tools/devstack/doia_brief_validator.py::main",
+      "kind": "function",
+      "line": 589,
+      "name": "main"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "graphify_repo_map"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::_is_excluded",
+      "kind": "function",
+      "line": 50,
+      "name": "_is_excluded"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::_discover_sources",
+      "kind": "function",
+      "line": 59,
+      "name": "_discover_sources"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::_collect_py_calls",
+      "kind": "function",
+      "line": 74,
+      "name": "_collect_py_calls"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::_extract_python_file",
+      "kind": "function",
+      "line": 88,
+      "name": "_extract_python_file"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::_extract_py_top_stmt",
+      "kind": "function",
+      "line": 116,
+      "name": "_extract_py_top_stmt"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::_extract_rust_file",
+      "kind": "function",
+      "line": 144,
+      "name": "_extract_rust_file"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::_parse_rust_line",
+      "kind": "function",
+      "line": 165,
+      "name": "_parse_rust_line"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::_extract_markdown_file",
+      "kind": "function",
+      "line": 202,
+      "name": "_extract_markdown_file"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::_make_edge",
+      "kind": "function",
+      "line": 228,
+      "name": "_make_edge"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::_dedupe_edges",
+      "kind": "function",
+      "line": 246,
+      "name": "_dedupe_edges"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::_compute_stats",
+      "kind": "function",
+      "line": 258,
+      "name": "_compute_stats"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::_build_file_index",
+      "kind": "function",
+      "line": 296,
+      "name": "_build_file_index"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::build_repo_graph",
+      "kind": "function",
+      "line": 311,
+      "name": "build_repo_graph"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::query_graph",
+      "kind": "function",
+      "line": 351,
+      "name": "query_graph"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::compute_blast_radius",
+      "kind": "function",
+      "line": 371,
+      "name": "compute_blast_radius"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::render_graph_report",
+      "kind": "function",
+      "line": 418,
+      "name": "render_graph_report"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::render_graph_html",
+      "kind": "function",
+      "line": 450,
+      "name": "render_graph_html"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::write_graphify_outputs",
+      "kind": "function",
+      "line": 493,
+      "name": "write_graphify_outputs"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::run_demo",
+      "kind": "function",
+      "line": 510,
+      "name": "run_demo"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::_parse_args",
+      "kind": "function",
+      "line": 529,
+      "name": "_parse_args"
+    },
+    {
+      "file": "tools/devstack/graphify_repo_map.py",
+      "id": "py:tools/devstack/graphify_repo_map.py::main",
+      "kind": "function",
+      "line": 542,
+      "name": "main"
+    },
+    {
+      "file": "tools/devstack/kepler_worktree_ctl.py",
+      "id": "py:tools/devstack/kepler_worktree_ctl.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "kepler_worktree_ctl"
+    },
+    {
+      "file": "tools/devstack/kepler_worktree_ctl.py",
+      "id": "py:tools/devstack/kepler_worktree_ctl.py::OwnershipCollisionError",
+      "kind": "class",
+      "line": 47,
+      "name": "OwnershipCollisionError"
+    },
+    {
+      "file": "tools/devstack/kepler_worktree_ctl.py",
+      "id": "py:tools/devstack/kepler_worktree_ctl.py::_sanitize_slug",
+      "kind": "function",
+      "line": 51,
+      "name": "_sanitize_slug"
+    },
+    {
+      "file": "tools/devstack/kepler_worktree_ctl.py",
+      "id": "py:tools/devstack/kepler_worktree_ctl.py::_normalize_repo_path",
+      "kind": "function",
+      "line": 57,
+      "name": "_normalize_repo_path"
+    },
+    {
+      "file": "tools/devstack/kepler_worktree_ctl.py",
+      "id": "py:tools/devstack/kepler_worktree_ctl.py::_paths_overlap",
+      "kind": "function",
+      "line": 82,
+      "name": "_paths_overlap"
+    },
+    {
+      "file": "tools/devstack/kepler_worktree_ctl.py",
+      "id": "py:tools/devstack/kepler_worktree_ctl.py::plan_wave_worktrees",
+      "kind": "function",
+      "line": 89,
+      "name": "plan_wave_worktrees"
+    },
+    {
+      "file": "tools/devstack/kepler_worktree_ctl.py",
+      "id": "py:tools/devstack/kepler_worktree_ctl.py::_parse_frontmatter",
+      "kind": "function",
+      "line": 267,
+      "name": "_parse_frontmatter"
+    },
+    {
+      "file": "tools/devstack/kepler_worktree_ctl.py",
+      "id": "py:tools/devstack/kepler_worktree_ctl.py::_word_count",
+      "kind": "function",
+      "line": 295,
+      "name": "_word_count"
+    },
+    {
+      "file": "tools/devstack/kepler_worktree_ctl.py",
+      "id": "py:tools/devstack/kepler_worktree_ctl.py::lint_agent_configs",
+      "kind": "function",
+      "line": 299,
+      "name": "lint_agent_configs"
+    },
+    {
+      "file": "tools/devstack/kepler_worktree_ctl.py",
+      "id": "py:tools/devstack/kepler_worktree_ctl.py::_record_worktree_event",
+      "kind": "function",
+      "line": 460,
+      "name": "_record_worktree_event"
+    },
+    {
+      "file": "tools/devstack/kepler_worktree_ctl.py",
+      "id": "py:tools/devstack/kepler_worktree_ctl.py::_run_git",
+      "kind": "function",
+      "line": 486,
+      "name": "_run_git"
+    },
+    {
+      "file": "tools/devstack/kepler_worktree_ctl.py",
+      "id": "py:tools/devstack/kepler_worktree_ctl.py::_default_demo_tasks",
+      "kind": "function",
+      "line": 496,
+      "name": "_default_demo_tasks"
+    },
+    {
+      "file": "tools/devstack/kepler_worktree_ctl.py",
+      "id": "py:tools/devstack/kepler_worktree_ctl.py::verify_worktree_lifecycle",
+      "kind": "function",
+      "line": 513,
+      "name": "verify_worktree_lifecycle"
+    },
+    {
+      "file": "tools/devstack/kepler_worktree_ctl.py",
+      "id": "py:tools/devstack/kepler_worktree_ctl.py::main",
+      "kind": "function",
+      "line": 613,
+      "name": "main"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "safo_board_router"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::WorkItemValidation",
+      "kind": "class",
+      "line": 235,
+      "name": "WorkItemValidation"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::RoutingDecision",
+      "kind": "class",
+      "line": 261,
+      "name": "RoutingDecision"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::OutcomeRecord",
+      "kind": "class",
+      "line": 289,
+      "name": "OutcomeRecord"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::OutcomeSummary",
+      "kind": "class",
+      "line": 323,
+      "name": "OutcomeSummary"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::GuardDecision",
+      "kind": "class",
+      "line": 357,
+      "name": "GuardDecision"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::_assert_not_vault_db",
+      "kind": "function",
+      "line": 388,
+      "name": "_assert_not_vault_db"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::_open_db",
+      "kind": "function",
+      "line": 397,
+      "name": "_open_db"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::normalize_quota_regime",
+      "kind": "function",
+      "line": 410,
+      "name": "normalize_quota_regime"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::_validate_threat_model_value",
+      "kind": "function",
+      "line": 425,
+      "name": "_validate_threat_model_value"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::_check_ai_surface_threat_model",
+      "kind": "function",
+      "line": 447,
+      "name": "_check_ai_surface_threat_model"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::validate_work_item",
+      "kind": "function",
+      "line": 461,
+      "name": "validate_work_item"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::_step_up_tier",
+      "kind": "function",
+      "line": 510,
+      "name": "_step_up_tier"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::_extract_shape_tier_stats",
+      "kind": "function",
+      "line": 519,
+      "name": "_extract_shape_tier_stats"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::route_task_shape",
+      "kind": "function",
+      "line": 536,
+      "name": "route_task_shape"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::record_outcome",
+      "kind": "function",
+      "line": 586,
+      "name": "record_outcome"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::_new_bucket",
+      "kind": "function",
+      "line": 663,
+      "name": "_new_bucket"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::_accumulate_bucket",
+      "kind": "function",
+      "line": 676,
+      "name": "_accumulate_bucket"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::_finalize_buckets",
+      "kind": "function",
+      "line": 692,
+      "name": "_finalize_buckets"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::summarize_outcomes",
+      "kind": "function",
+      "line": 712,
+      "name": "summarize_outcomes"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::_verify_escalation_token",
+      "kind": "function",
+      "line": 751,
+      "name": "_verify_escalation_token"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::safo_guard",
+      "kind": "function",
+      "line": 770,
+      "name": "safo_guard"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::run_demo",
+      "kind": "function",
+      "line": 842,
+      "name": "run_demo"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::_execute_demo_with_db",
+      "kind": "function",
+      "line": 850,
+      "name": "_execute_demo_with_db"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::_build_parser",
+      "kind": "function",
+      "line": 923,
+      "name": "_build_parser"
+    },
+    {
+      "file": "tools/devstack/safo_board_router.py",
+      "id": "py:tools/devstack/safo_board_router.py::main",
+      "kind": "function",
+      "line": 946,
+      "name": "main"
+    },
+    {
+      "file": ".agent/rules/00-human-ai-layer.md",
+      "id": "md:.agent/rules/00-human-ai-layer.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "00-human-ai-layer.md"
+    },
+    {
+      "file": ".agent/workflows/doia-review.md",
+      "id": "md:.agent/workflows/doia-review.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "doia-review.md"
+    },
+    {
+      "file": ".agent/workflows/graphify-first.md",
+      "id": "md:.agent/workflows/graphify-first.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "graphify-first.md"
+    },
+    {
+      "file": ".agent/workflows/safo-ship.md",
+      "id": "md:.agent/workflows/safo-ship.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "safo-ship.md"
+    },
+    {
+      "file": ".agent/workflows/seven-stack-ci.md",
+      "id": "md:.agent/workflows/seven-stack-ci.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "seven-stack-ci.md"
+    },
+    {
+      "file": ".agent/workflows/tdd-slice.md",
+      "id": "md:.agent/workflows/tdd-slice.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "tdd-slice.md"
+    },
+    {
+      "file": ".agents/agents/builder.md",
+      "id": "md:.agents/agents/builder.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "builder.md"
+    },
+    {
+      "file": ".agents/agents/qc-auditor.md",
+      "id": "md:.agents/agents/qc-auditor.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "qc-auditor.md"
+    },
+    {
+      "file": ".agents/agents/shadow-partner.md",
+      "id": "md:.agents/agents/shadow-partner.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "shadow-partner.md"
+    },
+    {
+      "file": ".agents/briefs/antigravity_wave1_brief.md",
+      "id": "md:.agents/briefs/antigravity_wave1_brief.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "antigravity_wave1_brief.md"
+    },
+    {
+      "file": ".agents/briefs/kepler_wave1_brief.md",
+      "id": "md:.agents/briefs/kepler_wave1_brief.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "kepler_wave1_brief.md"
+    },
+    {
+      "file": ".agents/skills/astack-tdd-slice/SKILL.md",
+      "id": "md:.agents/skills/astack-tdd-slice/SKILL.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "SKILL.md"
+    },
+    {
+      "file": ".agents/skills/doia-internal-arguments/SKILL.md",
+      "id": "md:.agents/skills/doia-internal-arguments/SKILL.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "SKILL.md"
+    },
+    {
+      "file": ".agents/skills/graphify-knowledge-graph/SKILL.md",
+      "id": "md:.agents/skills/graphify-knowledge-graph/SKILL.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "SKILL.md"
+    },
+    {
+      "file": ".agents/skills/gstack-ship-guard/SKILL.md",
+      "id": "md:.agents/skills/gstack-ship-guard/SKILL.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "SKILL.md"
+    },
+    {
+      "file": ".agents/skills/mstack-verify-gate/SKILL.md",
+      "id": "md:.agents/skills/mstack-verify-gate/SKILL.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "SKILL.md"
+    },
+    {
+      "file": ".agents/skills/pstack-poteto-mode/SKILL.md",
+      "id": "md:.agents/skills/pstack-poteto-mode/SKILL.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "SKILL.md"
+    },
+    {
+      "file": ".agents/skills/safo-no-hidden-work/SKILL.md",
+      "id": "md:.agents/skills/safo-no-hidden-work/SKILL.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "SKILL.md"
+    },
+    {
+      "file": ".github/copilot-instructions.md",
+      "id": "md:.github/copilot-instructions.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "copilot-instructions.md"
+    },
+    {
+      "file": "AGENTS.md",
+      "id": "md:AGENTS.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "AGENTS.md"
+    },
+    {
+      "file": "ANTIGRAVITY_HANDOFF.md",
+      "id": "md:ANTIGRAVITY_HANDOFF.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "ANTIGRAVITY_HANDOFF.md"
+    },
+    {
+      "file": "CLAUDE.md",
+      "id": "md:CLAUDE.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "CLAUDE.md"
+    },
+    {
+      "file": "KEPLER_HANDOFF.md",
+      "id": "md:KEPLER_HANDOFF.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "KEPLER_HANDOFF.md"
+    },
+    {
+      "file": "README.md",
+      "id": "md:README.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "README.md"
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "id": "md:docs/ARCHITECTURE.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "ARCHITECTURE.md"
+    }
+  ],
+  "repo_name": "human-ai-layer",
+  "schema_version": "graphify-pcos.v1.0",
+  "stats": {
+    "confidence": {
+      "EXTRACTED": 209,
+      "INFERRED": 33
+    },
+    "edge_count": 242,
+    "kinds": {
+      "class": 58,
+      "doc": 25,
+      "function": 151,
+      "python_module": 30
+    },
+    "node_count": 264,
+    "top_hubs": [
+      {
+        "id": "md:AGENTS.md",
+        "in_degree": 7,
+        "kind": "doc",
+        "name": "AGENTS.md",
+        "out_degree": 1
+      },
+      {
+        "id": "py:src/human_ai_layer/kernel.py",
+        "in_degree": 4,
+        "kind": "python_module",
+        "name": "kernel",
+        "out_degree": 5
+      },
+      {
+        "id": "py:src/human_ai_layer/protocol.py",
+        "in_degree": 3,
+        "kind": "python_module",
+        "name": "protocol",
+        "out_degree": 9
+      },
+      {
+        "id": "py:tools/devstack/dev_stack_unslop.py",
+        "in_degree": 2,
+        "kind": "python_module",
+        "name": "dev_stack_unslop",
+        "out_degree": 49
+      },
+      {
+        "id": "py:tools/devstack/dev_stack_gates.py",
+        "in_degree": 2,
+        "kind": "python_module",
+        "name": "dev_stack_gates",
+        "out_degree": 22
+      },
+      {
+        "id": "py:tools/devstack/graphify_repo_map.py",
+        "in_degree": 2,
+        "kind": "python_module",
+        "name": "graphify_repo_map",
+        "out_degree": 21
+      },
+      {
+        "id": "py:tests/test_human_ai_layer.py",
+        "in_degree": 2,
+        "kind": "python_module",
+        "name": "test_human_ai_layer",
+        "out_degree": 6
+      },
+      {
+        "id": "py:src/human_ai_layer/daemon.py",
+        "in_degree": 2,
+        "kind": "python_module",
+        "name": "daemon",
+        "out_degree": 1
+      },
+      {
+        "id": "py:src/human_ai_layer/models/router.py",
+        "in_degree": 2,
+        "kind": "python_module",
+        "name": "router",
+        "out_degree": 1
+      },
+      {
+        "id": "py:tools/devstack/kepler_worktree_ctl.py",
+        "in_degree": 1,
+        "kind": "python_module",
+        "name": "kepler_worktree_ctl",
+        "out_degree": 13
+      },
+      {
+        "id": "md:.agents/briefs/antigravity_wave1_brief.md",
+        "in_degree": 1,
+        "kind": "doc",
+        "name": "antigravity_wave1_brief.md",
+        "out_degree": 4
+      },
+      {
+        "id": "py:src/human_ai_layer/models/base.py",
+        "in_degree": 1,
+        "kind": "python_module",
+        "name": "base",
+        "out_degree": 3
+      },
+      {
+        "id": "md:KEPLER_HANDOFF.md",
+        "in_degree": 1,
+        "kind": "doc",
+        "name": "KEPLER_HANDOFF.md",
+        "out_degree": 2
+      },
+      {
+        "id": "md:.agent/rules/00-human-ai-layer.md",
+        "in_degree": 1,
+        "kind": "doc",
+        "name": "00-human-ai-layer.md",
+        "out_degree": 1
+      },
+      {
+        "id": "py:src/human_ai_layer/store.py",
+        "in_degree": 1,
+        "kind": "python_module",
+        "name": "store",
+        "out_degree": 1
+      }
+    ]
+  }
+}

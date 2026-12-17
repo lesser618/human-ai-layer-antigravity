@@ -1,0 +1,56 @@
+# SAFO Board-as-Code (Scrum Around and Find Out) — human-ai-layer
+# Invariant: No hidden work. Every PR must reference an issue (Refs #n / Closes #n)
+# and every AI-surface change must declare a threat-model line.
+
+version: "0.1.2"
+project: "human-ai-layer"
+default_branch: "main"
+wip_limits:
+  in_progress: 3
+  review: 2
+
+columns:
+  - name: backlog
+    items:
+      - id: 4
+        title: "Streaming SSE /intent endpoint for low-latency incremental CognitiveDelta"
+        owner: "kepler-builder"
+        shape: "feature_slice"
+        threat_model: "Loopback-only 127.0.0.1 bind; enforce PrivacyTier before token stream."
+      - id: 5
+        title: "Add Anthropic & MCP tool-bridge Southbound ModelDriver adapters"
+        owner: "kepler-builder"
+        shape: "integration"
+        threat_model: "Strict LOCAL_ONLY cloud block; redact secrets before any remote API call."
+
+  - name: ready
+    items:
+      - id: 1
+        title: "Windows ARM64 native toast/system-tray surface adapter (PowerShell/WinRT)"
+        owner: "kepler-builder"
+        shape: "feature_slice"
+        threat_model: "Never display redacted clipboard contents on lock-screen notifications."
+      - id: 2
+        title: "Local Ollama background CommonGround summarizer (periodic state compaction)"
+        owner: "kepler-builder"
+        shape: "local_ai_worker"
+        threat_model: "Strictly PrivacyTier.LOCAL_ONLY; never routes raw ambient buffer to cloud."
+      - id: 3
+        title: "Audio/microphone voice-activity & push-to-talk Northbound AmbientAdapter"
+        owner: "kepler-builder"
+        shape: "sensor_adapter"
+        threat_model: "Volatile RAM audio frames only; zero raw audio persisted to disk."
+
+  - name: in_progress
+    items: []
+
+  - name: review
+    items: []
+
+  - name: done
+    items:
+      - id: 0
+        title: "Bootstrap human-ai-layer v0.1.0 (Northbound/Kernel/Southbound + Win ARM64 + 7-Stack)"
+        owner: "lucas"
+        shape: "foundation"
+        threat_model: "Secret redaction + blocked private windows + LOCAL_ONLY cloud barrier."

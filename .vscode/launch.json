@@ -1,0 +1,23 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "HAL: Daemon",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "human_ai_layer",
+      "args": ["daemon"],
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "HAL: Doctor",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "human_ai_layer",
+      "args": ["doctor"],
+      "env": { "PYTHONPATH": "${workspaceFolder}/src" },
+      "console": "integratedTerminal"
+    }
+  ]
+}

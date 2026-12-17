@@ -1,0 +1,32 @@
+# SAFO Meter-Aware Agent Routing (agents.yaml) — human-ai-layer
+version: "0.1.2"
+outcomes_log: ".hal_data/safo_outcomes.jsonl"
+
+pace_regimes:
+  normal:   { max_weekly_pct: 60, allow_frontier: true,  max_parallel_worktrees: 4 }
+  shift:    { max_weekly_pct: 75, allow_frontier: true,  max_parallel_worktrees: 2 }
+  lean:     { max_weekly_pct: 85, allow_frontier: false, max_parallel_worktrees: 2 }
+  hard:     { max_weekly_pct: 95, allow_frontier: false, max_parallel_worktrees: 1 }
+  lockdown: { max_weekly_pct: 100, allow_frontier: false, max_parallel_worktrees: 0 }
+
+routes:
+  tdd_feature_slice:
+    primary: "kepler-builder"
+    model: "gemini-2.5-flash"
+    fallback_local: "ollama/llama3.2:3b"
+    spend_cap_usd: 0.25
+  adversarial_review:
+    primary: "qc-auditor"
+    model: "gemini-2.5-pro"
+    fallback_local: "ollama/llama3.2:3b"
+    spend_cap_usd: 0.35
+  local_ambient_compaction:
+    primary: "local-worker"
+    model: "ollama/llama3.2:3b"
+    fallback_local: "ollama/llama3.2:3b"
+    spend_cap_usd: 0.00
+  graphify_structural_audit:
+    primary: "deterministic-script"
+    model: "local-python-stdlib"
+    fallback_local: "local-python-stdlib"
+    spend_cap_usd: 0.00

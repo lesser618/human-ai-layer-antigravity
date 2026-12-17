@@ -1,0 +1,126 @@
+{
+  "schema_version": "skills-index.v1.0",
+  "repo": "personal-cognitive-os",
+  "runtime_compatibility": [
+    "gitkraken-kepler",
+    "antigravity-agy-cli"
+  ],
+  "verdict_states": [
+    "PASS",
+    "FAIL",
+    "NOT_VERIFIED",
+    "BLOCKED"
+  ],
+  "verdict_policy": "NOT_VERIFIED never counts as PASS",
+  "gate_runner": "dev_stack_gates.py",
+  "skills": [
+    {
+      "name": "pstack-poteto-mode",
+      "origin_stack": "pstack",
+      "path": ".agents/skills/pstack-poteto-mode/SKILL.md",
+      "summary": "Encodes poteto-mode engineering principles (foundational-thinking, redesign-from-first-principles, minimize-reader-load, unslop, benchmark-checklist, show-me-your-work) for local-first Python/SQLite development.",
+      "trigger_conditions": [
+        "Designing or refactoring a module, MFSU schema, daemon, or workbench component",
+        "Reviewing an AI-generated diff for bloat, speculative abstractions, or low signal-to-noise ratio (unslop)",
+        "Designing deterministic performance or correctness benchmarks (benchmark-checklist)"
+      ],
+      "non_trigger_conditions": [
+        "Pure read-only status lookups or one-line typo fixes requiring no design or benchmark judgment",
+        "Tier 2 HITL governance actions (merges to main, permanent deletes, AGENTS.md or Thesis T-01..T-05 mutations)"
+      ],
+      "verification_command": "python3 dev_stack_gates.py --slop-scan . --root . --json"
+    },
+    {
+      "name": "gstack-ship-guard",
+      "origin_stack": "gstack",
+      "path": ".agents/skills/gstack-ship-guard/SKILL.md",
+      "summary": "Encodes gstack specialist sprint stages (/office-hours -> /plan-eng-review -> /review -> /qa -> /gstack-ship), /careful and /guard destructive-command blocking, and PR evidence receipts.",
+      "trigger_conditions": [
+        "Running a multi-step feature build, architectural change, or release wave from scoping to staged PR",
+        "Executing shell commands, file mutations, or git operations subject to /careful and /guard checks",
+        "Generating a staged PR evidence receipt in .shadow/staged_prs/ (/gstack-ship)"
+      ],
+      "non_trigger_conditions": [
+        "Read-only code inspection or single-question research queries with no filesystem or git mutations",
+        "Any attempt to bypass Lucas Tier 2 HITL approval or PIN_HITL_SWITCH hardware lock"
+      ],
+      "verification_command": "python3 dev_stack_gates.py --ship-check --root . --json"
+    },
+    {
+      "name": "mstack-verify-gate",
+      "origin_stack": "mstack",
+      "path": ".agents/skills/mstack-verify-gate/SKILL.md",
+      "summary": "Encodes mstack strict script-backed 4-state verdict rule (PASS | FAIL | NOT_VERIFIED | BLOCKED), Tier-1 safe-delete tombstoning, and firewall-safe session handoff envelopes.",
+      "trigger_conditions": [
+        "Closing any task, build wave, bug fix, or staged PR requiring an authoritative completion verdict",
+        "Removing obsolete files, SQLite rows, or artifacts via safe-delete tombstoning",
+        "Ending a work session or transferring state between Kepler worktrees, subagents, or agy CLI sessions"
+      ],
+      "non_trigger_conditions": [
+        "Exploratory brainstorming with no file, schema, or state mutations",
+        "Permanent deletion without Tier 2 HITL approval"
+      ],
+      "verification_command": "python3 dev_stack_gates.py --demo --root . --json"
+    },
+    {
+      "name": "astack-tdd-slice",
+      "origin_stack": "astack",
+      "path": ".agents/skills/astack-tdd-slice/SKILL.md",
+      "summary": "Encodes astack worktree isolation, failing-test-first TDD slicing, 'Root cause: X because Y' bug-fix discipline, diff-cleaning unslop, and pre-PR gate counts.",
+      "trigger_conditions": [
+        "Implementing a new module, endpoint, CLI subcommand, or vertical feature slice",
+        "Diagnosing and fixing any test failure, regression, or runtime bug",
+        "Cleaning a feature branch diff and compiling pre-PR gate counts before review"
+      ],
+      "non_trigger_conditions": [
+        "Documentation-only edits that do not change executable behavior or schemas",
+        "Direct edits on main outside an isolated feature worktree"
+      ],
+      "verification_command": "python3 dev_stack_gates.py --slop-scan . --root . --json"
+    },
+    {
+      "name": "doia-internal-arguments",
+      "origin_stack": "doia",
+      "path": ".agents/skills/doia-internal-arguments/SKILL.md",
+      "summary": "Encodes Department of Internal Arguments (DoIA) separated process roles (implementer, reviewer, adversarial_reviewer, transcriber), per-dispatch domain packs, mandatory MODEL report lines, and second-agent disagreement.",
+      "trigger_conditions": [
+        "Dispatching multi-agent implementer + adversarial_reviewer pairs on security-sensitive or architectural changes",
+        "Authoring subagent briefs with explicit model tiers and domain packs"
+      ],
+      "non_trigger_conditions": [
+        "Single-step read-only lookups with no subagent dispatch"
+      ],
+      "verification_command": "python3 dev_stack_arena.py --demo --json"
+    },
+    {
+      "name": "safo-no-hidden-work",
+      "origin_stack": "safo",
+      "path": ".agents/skills/safo-no-hidden-work/SKILL.md",
+      "summary": "Encodes Scrum Around and Find Out (SAFO) No-Hidden-Work card linking, measurement-backed task-shape routing with live quota headroom, and pre-dispatch guard checks.",
+      "trigger_conditions": [
+        "Starting a new feature, bug fix, or swarm wave requiring a tracked task ID and Refs/Closes link",
+        "Routing tasks across local Ollama, fast builder, reasoning reviewer, and adversarial second agent based on quota headroom"
+      ],
+      "non_trigger_conditions": [
+        "Bypassing Tier 2 HITL approval or executing untracked writes to main"
+      ],
+      "verification_command": "python3 swarm_quota_governor.py --demo --json"
+    },
+    {
+      "name": "graphify-knowledge-graph",
+      "origin_stack": "graphify",
+      "path": ".agents/skills/graphify-knowledge-graph/SKILL.md",
+      "summary": "Encodes Graphify-Labs/graphify local AST + Rust + Markdown knowledge-graph querying, EXTRACTED vs INFERRED edge provenance, and reverse-dependency blast-radius checks before refactoring.",
+      "trigger_conditions": [
+        "Navigating unfamiliar modules or tracing callers, importers, and cross-module edges before editing",
+        "Computing reverse-dependency blast radius before refactoring shared spine modules or reviewing PRs",
+        "Generating graphify-out/{graph.json, GRAPH_REPORT.md, graph.html} architecture maps"
+      ],
+      "non_trigger_conditions": [
+        "Indexing FW-T3 sensitive personal vault stores into graph outputs",
+        "Single-line isolated typo fixes with zero cross-module impact"
+      ],
+      "verification_command": "python3 graphify_repo_map.py --demo --json"
+    }
+  ]
+}

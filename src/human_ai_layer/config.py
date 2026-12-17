@@ -1,0 +1,106 @@
+"""Layered environment / .env configuration loader with platform detection."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+import os
+from pathlib import Path
+import platform
+
+from .protocol import PrivacyTier
+
+
+def load_dotenv(path: Path) -> None:
+    """Minimal stdlib .env loader (does not overwrite existing environment vars)."""
+    if not path.is_file():
+        return
+    for raw_line in path.read_text(encoding="utf-8", errors="ignore").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+def _env_bool(name: str, default: bool) -> bool:
+    raw = os.environ.get(name)
+    if raw is None or raw == "":
+        return default
+    return raw.strip().lower() in {"1", "true", "yes", "on"}
+
+
+@dataclass(frozen=True)
+class AppConfig:
+    host: str = "127.0.0.1"
+    port: int = 8787
+    poll_seconds: float = 2.0
+    data_dir: Path = Path(".hal_data")
+    watch_dirs: tuple[Path, ...] = ()
+    enable_clipboard: bool = True
+    enable_window: bool = True
+    enable_power: bool = True
+    gemini_api_key: str = ""
+    gemini_model: str = "gemini-2.5-flash"
+    ollama_host: str = "http://127.0.0.1:11434"
+    ollama_model: str = "llama3.2:3b"
+    openai_compat_base_url: str = ""
+    openai_compat_api_key: str = ""
+    openai_compat_model: str = ""
+    model_order: tuple[str, ...] = ("ollama", "gemini", "openai_compat")
+    default_privacy: PrivacyTier = PrivacyTier.CLOUD_REDACTED
+    os_name: str = field(default_factory=platform.system)
+    machine_arch: str = field(default_factory=platform.machine)
+
+    @property
+    def is_windows(self) -> bool:
+        return self.os_name.lower() == "windows"
+
+    @property
+    def is_arm64(self) -> bool:
+        return self.machine_arch.lower() in {"arm64", "aarch64"}
+
+    @property
+    def db_path(self) -> Path:
+        return self.data_dir / "common_ground.db"
+
+    @classmethod
+    def from_env(cls, env_file: Path | None = None) -> AppConfig:
+        load_dotenv(env_file or Path(".env"))
+        watch_raw = os.environ.get("HAL_WATCH_DIRS", "").strip()
+        sep = ";" if platform.system().lower() == "windows" else ":"
+        watch_dirs = tuple(
+            Path(p.strip()).expanduser()
+            for p in watch_raw.split(sep)
+            if p.strip()
+        )
+        order_raw = os.environ.get("HAL_MODEL_ORDER", "ollama,gemini,openai_compat")
+        model_order = tuple(x.strip().lower() for x in order_raw.split(",") if x.strip())
+
+        priv_raw = os.environ.get("HAL_DEFAULT_PRIVACY", "cloud_redacted").strip().lower()
+        try:
+            default_privacy = PrivacyTier(priv_raw)
+        except ValueError:
+            default_privacy = PrivacyTier.LOCAL_ONLY
+
+        return cls(
+            host=os.environ.get("HAL_HOST", "127.0.0.1").strip() or "127.0.0.1",
+            port=int(os.environ.get("HAL_PORT", "8787")),
+            poll_seconds=max(0.25, float(os.environ.get("HAL_POLL_SECONDS", "2.0"))),
+            data_dir=Path(os.environ.get("HAL_DATA_DIR", ".hal_data")),
+            watch_dirs=watch_dirs,
+            enable_clipboard=_env_bool("HAL_ENABLE_CLIPBOARD", True),
+            enable_window=_env_bool("HAL_ENABLE_WINDOW", True),
+            enable_power=_env_bool("HAL_ENABLE_POWER", True),
+            gemini_api_key=os.environ.get("GEMINI_API_KEY", "").strip(),
+            gemini_model=os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip(),
+            ollama_host=os.environ.get("OLLAMA_HOST", "http://127.0.0.1:11434").rstrip("/"),
+            ollama_model=os.environ.get("OLLAMA_MODEL", "llama3.2:3b").strip(),
+            openai_compat_base_url=os.environ.get("OPENAI_COMPAT_BASE_URL", "").rstrip("/"),
+            openai_compat_api_key=os.environ.get("OPENAI_COMPAT_API_KEY", "").strip(),
+            openai_compat_model=os.environ.get("OPENAI_COMPAT_MODEL", "").strip(),
+            model_order=model_order or ("ollama", "gemini", "openai_compat"),
+            default_privacy=default_privacy,
+        )

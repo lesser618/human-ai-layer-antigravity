@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "HAL: Full 7-Stack CI Gate (mstack/astack/Graphify/SAFO/DoIA/Kepler)",
+      "type": "shell",
+      "command": "python tools/devstack/ci_gate.py --root . --strict",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "HAL: Run Unit Tests",
+      "type": "shell",
+      "command": "python -m unittest discover -s tests -v",
+      "problemMatcher": []
+    },
+    {
+      "label": "HAL: Rebuild Graphify Knowledge Graph",
+      "type": "shell",
+      "command": "python tools/devstack/graphify_repo_map.py --root . --out-dir graphify-out",
+      "problemMatcher": []
+    },
+    {
+      "label": "HAL: Unslop Code Audit (astack)",
+      "type": "shell",
+      "command": "python tools/devstack/dev_stack_unslop.py --scan src/human_ai_layer --strict",
+      "problemMatcher": []
+    },
+    {
+      "label": "HAL: Kepler Schema Lint (pstack)",
+      "type": "shell",
+      "command": "python tools/devstack/kepler_worktree_ctl.py --root . lint",
+      "problemMatcher": []
+    },
+    {
+      "label": "HAL: Doctor (Env & Drivers)",
+      "type": "shell",
+      "command": "python -m human_ai_layer doctor",
+      "problemMatcher": []
+    },
+    {
+      "label": "HAL: Start Daemon (127.0.0.1:8787)",
+      "type": "shell",
+      "command": "python -m human_ai_layer daemon",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

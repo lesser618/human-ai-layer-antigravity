@@ -1,0 +1,3 @@
+Read and follow AGENTS.md in the repository root.
+Do not add domain-specific demos or mandatory third-party/C-extension dependencies to src/human_ai_layer/.
+Keep all edits minimal, stdlib-only, privacy-gated, and covered by tests (`python -m unittest discover -s tests -v`).
