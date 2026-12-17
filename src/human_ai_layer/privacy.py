@@ -30,14 +30,21 @@ _BLOCKED_TITLE_KEYWORDS: tuple[str, ...] = (
 )
 
 
-def redact_text(text: str, max_chars: int = 400) -> str:
-    """Strip secret-like tokens and clamp length before storage or cloud routing."""
+def redact_secrets(text: str) -> str:
+    """Strip secret-like tokens without truncating length or collapsing newlines."""
     if not text:
         return ""
     cleaned = text
     for pattern, replacement in _SECRET_PATTERNS:
         cleaned = pattern.sub(replacement, cleaned)
-    cleaned = " ".join(cleaned.split())
+    return cleaned
+
+
+def redact_text(text: str, max_chars: int = 400) -> str:
+    """Strip secret-like tokens and clamp length before storage or cloud routing."""
+    if not text:
+        return ""
+    cleaned = " ".join(redact_secrets(text).split())
     if len(cleaned) > max_chars:
         return cleaned[: max_chars - 3] + "..."
     return cleaned

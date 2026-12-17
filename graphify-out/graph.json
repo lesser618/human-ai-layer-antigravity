@@ -177,28 +177,28 @@
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/cli.py:96",
+      "provenance": "src/human_ai_layer/cli.py:98",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/cli.py",
       "target": "py:src/human_ai_layer/cli.py::_cmd_ptt"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/cli.py:118",
+      "provenance": "src/human_ai_layer/cli.py:120",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/cli.py",
       "target": "py:src/human_ai_layer/cli.py::_cmd_daemon"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/cli.py:128",
+      "provenance": "src/human_ai_layer/cli.py:130",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/cli.py",
       "target": "py:src/human_ai_layer/cli.py::build_parser"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/cli.py:155",
+      "provenance": "src/human_ai_layer/cli.py:162",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/cli.py",
       "target": "py:src/human_ai_layer/cli.py::main"
@@ -226,14 +226,14 @@
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/daemon.py:30",
+      "provenance": "src/human_ai_layer/daemon.py:31",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/daemon.py",
       "target": "py:src/human_ai_layer/daemon.py::is_loopback_host"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/daemon.py:35",
+      "provenance": "src/human_ai_layer/daemon.py:36",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/daemon.py",
       "target": "py:src/human_ai_layer/daemon.py::HalDaemon"
@@ -261,24 +261,31 @@
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/kernel.py:100",
+      "provenance": "src/human_ai_layer/kernel.py:105",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/kernel.py",
       "target": "py:src/human_ai_layer/kernel.py::AgencyGate"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/kernel.py:115",
+      "provenance": "src/human_ai_layer/kernel.py:120",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/kernel.py",
       "target": "py:src/human_ai_layer/kernel.py::CognitiveKernel"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/kernel.py:343",
+      "provenance": "src/human_ai_layer/kernel.py:348",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/kernel.py",
       "target": "py:src/human_ai_layer/kernel.py::CommonGroundCompactor"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/models/anthropic.py:17",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/models/anthropic.py",
+      "target": "py:src/human_ai_layer/models/anthropic.py::AnthropicDriver"
     },
     {
       "confidence": "EXTRACTED",
@@ -310,6 +317,27 @@
     },
     {
       "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/models/mcp_bridge.py:27",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/models/mcp_bridge.py",
+      "target": "py:src/human_ai_layer/models/mcp_bridge.py::_scrub_mcp_value"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/models/mcp_bridge.py:37",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/models/mcp_bridge.py",
+      "target": "py:src/human_ai_layer/models/mcp_bridge.py::_parse_jsonrpc_body"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/models/mcp_bridge.py:52",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/models/mcp_bridge.py",
+      "target": "py:src/human_ai_layer/models/mcp_bridge.py::McpBridgeDriver"
+    },
+    {
+      "confidence": "EXTRACTED",
       "provenance": "src/human_ai_layer/models/mock.py:12",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/models/mock.py",
@@ -338,7 +366,7 @@
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/models/router.py:16",
+      "provenance": "src/human_ai_layer/models/router.py:19",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/models/router.py",
       "target": "py:src/human_ai_layer/models/router.py::ModelRouter"
@@ -348,39 +376,46 @@
       "provenance": "src/human_ai_layer/privacy.py:33",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/privacy.py",
+      "target": "py:src/human_ai_layer/privacy.py::redact_secrets"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "src/human_ai_layer/privacy.py:43",
+      "relation": "DEFINES",
+      "source": "py:src/human_ai_layer/privacy.py",
       "target": "py:src/human_ai_layer/privacy.py::redact_text"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/privacy.py:46",
+      "provenance": "src/human_ai_layer/privacy.py:53",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/privacy.py",
       "target": "py:src/human_ai_layer/privacy.py::is_blocked_window"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/privacy.py:52",
+      "provenance": "src/human_ai_layer/privacy.py:59",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/privacy.py",
       "target": "py:src/human_ai_layer/privacy.py::hash_text"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/privacy.py:56",
+      "provenance": "src/human_ai_layer/privacy.py:63",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/privacy.py",
       "target": "py:src/human_ai_layer/privacy.py::sanitize_payload"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/privacy.py:73",
+      "provenance": "src/human_ai_layer/privacy.py:80",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/privacy.py",
       "target": "py:src/human_ai_layer/privacy.py::sanitize_event"
     },
     {
       "confidence": "EXTRACTED",
-      "provenance": "src/human_ai_layer/privacy.py:92",
+      "provenance": "src/human_ai_layer/privacy.py:99",
       "relation": "DEFINES",
       "source": "py:src/human_ai_layer/privacy.py",
       "target": "py:src/human_ai_layer/privacy.py::VolatileRingBuffer"
@@ -664,6 +699,27 @@
       "relation": "DEFINES",
       "source": "py:tests/test_wave3_stream_and_ptt.py",
       "target": "py:tests/test_wave3_stream_and_ptt.py::TestWave3PushToTalkAudio"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_wave4_anthropic_and_mcp.py:34",
+      "relation": "DEFINES",
+      "source": "py:tests/test_wave4_anthropic_and_mcp.py",
+      "target": "py:tests/test_wave4_anthropic_and_mcp.py::_FakeUrlopenResp"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_wave4_anthropic_and_mcp.py:52",
+      "relation": "DEFINES",
+      "source": "py:tests/test_wave4_anthropic_and_mcp.py",
+      "target": "py:tests/test_wave4_anthropic_and_mcp.py::_start_mock_mcp_server"
+    },
+    {
+      "confidence": "EXTRACTED",
+      "provenance": "tests/test_wave4_anthropic_and_mcp.py:129",
+      "relation": "DEFINES",
+      "source": "py:tests/test_wave4_anthropic_and_mcp.py",
+      "target": "py:tests/test_wave4_anthropic_and_mcp.py::TestWave4AnthropicAndMcp"
     },
     {
       "confidence": "EXTRACTED",
@@ -1899,6 +1955,69 @@
     },
     {
       "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave4_brief.md:14",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave4_brief.md",
+      "target": "py:src/human_ai_layer/models/anthropic.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave4_brief.md:14",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave4_brief.md",
+      "target": "py:src/human_ai_layer/models/mcp_bridge.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave4_brief.md:15",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave4_brief.md",
+      "target": "py:src/human_ai_layer/models/base.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave4_brief.md:15",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave4_brief.md",
+      "target": "py:src/human_ai_layer/models/router.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave4_brief.md:15",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave4_brief.md",
+      "target": "py:src/human_ai_layer/surfaces/__init__.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave4_brief.md:15",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave4_brief.md",
+      "target": "py:src/human_ai_layer/config.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave4_brief.md:15",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave4_brief.md",
+      "target": "py:src/human_ai_layer/privacy.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave4_brief.md:15",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave4_brief.md",
+      "target": "py:src/human_ai_layer/daemon.py"
+    },
+    {
+      "confidence": "INFERRED",
+      "provenance": ".agents/briefs/antigravity_wave4_brief.md:17",
+      "relation": "DOCUMENTS",
+      "source": "md:.agents/briefs/antigravity_wave4_brief.md",
+      "target": "py:tests/test_wave4_anthropic_and_mcp.py"
+    },
+    {
+      "confidence": "INFERRED",
       "provenance": ".agents/briefs/kepler_wave1_brief.md:15",
       "relation": "DOCUMENTS",
       "source": "md:.agents/briefs/kepler_wave1_brief.md",
@@ -2310,28 +2429,28 @@
       "file": "src/human_ai_layer/cli.py",
       "id": "py:src/human_ai_layer/cli.py::_cmd_ptt",
       "kind": "function",
-      "line": 96,
+      "line": 98,
       "name": "_cmd_ptt"
     },
     {
       "file": "src/human_ai_layer/cli.py",
       "id": "py:src/human_ai_layer/cli.py::_cmd_daemon",
       "kind": "function",
-      "line": 118,
+      "line": 120,
       "name": "_cmd_daemon"
     },
     {
       "file": "src/human_ai_layer/cli.py",
       "id": "py:src/human_ai_layer/cli.py::build_parser",
       "kind": "function",
-      "line": 128,
+      "line": 130,
       "name": "build_parser"
     },
     {
       "file": "src/human_ai_layer/cli.py",
       "id": "py:src/human_ai_layer/cli.py::main",
       "kind": "function",
-      "line": 155,
+      "line": 162,
       "name": "main"
     },
     {
@@ -2373,14 +2492,14 @@
       "file": "src/human_ai_layer/daemon.py",
       "id": "py:src/human_ai_layer/daemon.py::is_loopback_host",
       "kind": "function",
-      "line": 30,
+      "line": 31,
       "name": "is_loopback_host"
     },
     {
       "file": "src/human_ai_layer/daemon.py",
       "id": "py:src/human_ai_layer/daemon.py::HalDaemon",
       "kind": "class",
-      "line": 35,
+      "line": 36,
       "name": "HalDaemon"
     },
     {
@@ -2415,21 +2534,21 @@
       "file": "src/human_ai_layer/kernel.py",
       "id": "py:src/human_ai_layer/kernel.py::AgencyGate",
       "kind": "class",
-      "line": 100,
+      "line": 105,
       "name": "AgencyGate"
     },
     {
       "file": "src/human_ai_layer/kernel.py",
       "id": "py:src/human_ai_layer/kernel.py::CognitiveKernel",
       "kind": "class",
-      "line": 115,
+      "line": 120,
       "name": "CognitiveKernel"
     },
     {
       "file": "src/human_ai_layer/kernel.py",
       "id": "py:src/human_ai_layer/kernel.py::CommonGroundCompactor",
       "kind": "class",
-      "line": 343,
+      "line": 348,
       "name": "CommonGroundCompactor"
     },
     {
@@ -2438,6 +2557,20 @@
       "kind": "python_module",
       "line": 1,
       "name": "__init__"
+    },
+    {
+      "file": "src/human_ai_layer/models/anthropic.py",
+      "id": "py:src/human_ai_layer/models/anthropic.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "anthropic"
+    },
+    {
+      "file": "src/human_ai_layer/models/anthropic.py",
+      "id": "py:src/human_ai_layer/models/anthropic.py::AnthropicDriver",
+      "kind": "class",
+      "line": 17,
+      "name": "AnthropicDriver"
     },
     {
       "file": "src/human_ai_layer/models/base.py",
@@ -2480,6 +2613,34 @@
       "kind": "class",
       "line": 15,
       "name": "GeminiDriver"
+    },
+    {
+      "file": "src/human_ai_layer/models/mcp_bridge.py",
+      "id": "py:src/human_ai_layer/models/mcp_bridge.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "mcp_bridge"
+    },
+    {
+      "file": "src/human_ai_layer/models/mcp_bridge.py",
+      "id": "py:src/human_ai_layer/models/mcp_bridge.py::_scrub_mcp_value",
+      "kind": "function",
+      "line": 27,
+      "name": "_scrub_mcp_value"
+    },
+    {
+      "file": "src/human_ai_layer/models/mcp_bridge.py",
+      "id": "py:src/human_ai_layer/models/mcp_bridge.py::_parse_jsonrpc_body",
+      "kind": "function",
+      "line": 37,
+      "name": "_parse_jsonrpc_body"
+    },
+    {
+      "file": "src/human_ai_layer/models/mcp_bridge.py",
+      "id": "py:src/human_ai_layer/models/mcp_bridge.py::McpBridgeDriver",
+      "kind": "class",
+      "line": 52,
+      "name": "McpBridgeDriver"
     },
     {
       "file": "src/human_ai_layer/models/mock.py",
@@ -2541,7 +2702,7 @@
       "file": "src/human_ai_layer/models/router.py",
       "id": "py:src/human_ai_layer/models/router.py::ModelRouter",
       "kind": "class",
-      "line": 16,
+      "line": 19,
       "name": "ModelRouter"
     },
     {
@@ -2553,44 +2714,51 @@
     },
     {
       "file": "src/human_ai_layer/privacy.py",
-      "id": "py:src/human_ai_layer/privacy.py::redact_text",
+      "id": "py:src/human_ai_layer/privacy.py::redact_secrets",
       "kind": "function",
       "line": 33,
+      "name": "redact_secrets"
+    },
+    {
+      "file": "src/human_ai_layer/privacy.py",
+      "id": "py:src/human_ai_layer/privacy.py::redact_text",
+      "kind": "function",
+      "line": 43,
       "name": "redact_text"
     },
     {
       "file": "src/human_ai_layer/privacy.py",
       "id": "py:src/human_ai_layer/privacy.py::is_blocked_window",
       "kind": "function",
-      "line": 46,
+      "line": 53,
       "name": "is_blocked_window"
     },
     {
       "file": "src/human_ai_layer/privacy.py",
       "id": "py:src/human_ai_layer/privacy.py::hash_text",
       "kind": "function",
-      "line": 52,
+      "line": 59,
       "name": "hash_text"
     },
     {
       "file": "src/human_ai_layer/privacy.py",
       "id": "py:src/human_ai_layer/privacy.py::sanitize_payload",
       "kind": "function",
-      "line": 56,
+      "line": 63,
       "name": "sanitize_payload"
     },
     {
       "file": "src/human_ai_layer/privacy.py",
       "id": "py:src/human_ai_layer/privacy.py::sanitize_event",
       "kind": "function",
-      "line": 73,
+      "line": 80,
       "name": "sanitize_event"
     },
     {
       "file": "src/human_ai_layer/privacy.py",
       "id": "py:src/human_ai_layer/privacy.py::VolatileRingBuffer",
       "kind": "class",
-      "line": 92,
+      "line": 99,
       "name": "VolatileRingBuffer"
     },
     {
@@ -2914,6 +3082,34 @@
       "kind": "class",
       "line": 279,
       "name": "TestWave3PushToTalkAudio"
+    },
+    {
+      "file": "tests/test_wave4_anthropic_and_mcp.py",
+      "id": "py:tests/test_wave4_anthropic_and_mcp.py",
+      "kind": "python_module",
+      "line": 1,
+      "name": "test_wave4_anthropic_and_mcp"
+    },
+    {
+      "file": "tests/test_wave4_anthropic_and_mcp.py",
+      "id": "py:tests/test_wave4_anthropic_and_mcp.py::_FakeUrlopenResp",
+      "kind": "class",
+      "line": 34,
+      "name": "_FakeUrlopenResp"
+    },
+    {
+      "file": "tests/test_wave4_anthropic_and_mcp.py",
+      "id": "py:tests/test_wave4_anthropic_and_mcp.py::_start_mock_mcp_server",
+      "kind": "function",
+      "line": 52,
+      "name": "_start_mock_mcp_server"
+    },
+    {
+      "file": "tests/test_wave4_anthropic_and_mcp.py",
+      "id": "py:tests/test_wave4_anthropic_and_mcp.py::TestWave4AnthropicAndMcp",
+      "kind": "class",
+      "line": 129,
+      "name": "TestWave4AnthropicAndMcp"
     },
     {
       "file": "tests/test_win_surface.py",
@@ -4141,6 +4337,13 @@
       "name": "antigravity_wave3_brief.md"
     },
     {
+      "file": ".agents/briefs/antigravity_wave4_brief.md",
+      "id": "md:.agents/briefs/antigravity_wave4_brief.md",
+      "kind": "doc",
+      "line": 1,
+      "name": "antigravity_wave4_brief.md"
+    },
+    {
       "file": ".agents/briefs/kepler_wave1_brief.md",
       "id": "md:.agents/briefs/kepler_wave1_brief.md",
       "kind": "doc",
@@ -4250,17 +4453,17 @@
   "schema_version": "graphify-pcos.v1.0",
   "stats": {
     "confidence": {
-      "EXTRACTED": 250,
-      "INFERRED": 44
+      "EXTRACTED": 258,
+      "INFERRED": 53
     },
-    "edge_count": 294,
+    "edge_count": 311,
     "kinds": {
-      "class": 77,
-      "doc": 27,
-      "function": 173,
-      "python_module": 35
+      "class": 81,
+      "doc": 28,
+      "function": 177,
+      "python_module": 38
     },
-    "node_count": 312,
+    "node_count": 324,
     "top_hubs": [
       {
         "id": "md:AGENTS.md",
@@ -4285,10 +4488,17 @@
       },
       {
         "id": "py:src/human_ai_layer/daemon.py",
-        "in_degree": 4,
+        "in_degree": 5,
         "kind": "python_module",
         "name": "daemon",
         "out_degree": 2
+      },
+      {
+        "id": "py:src/human_ai_layer/models/router.py",
+        "in_degree": 3,
+        "kind": "python_module",
+        "name": "router",
+        "out_degree": 1
       },
       {
         "id": "py:tools/devstack/dev_stack_unslop.py",
@@ -4319,11 +4529,18 @@
         "out_degree": 9
       },
       {
-        "id": "py:src/human_ai_layer/models/router.py",
+        "id": "py:src/human_ai_layer/privacy.py",
         "in_degree": 2,
         "kind": "python_module",
-        "name": "router",
-        "out_degree": 1
+        "name": "privacy",
+        "out_degree": 7
+      },
+      {
+        "id": "py:src/human_ai_layer/models/base.py",
+        "in_degree": 2,
+        "kind": "python_module",
+        "name": "base",
+        "out_degree": 3
       },
       {
         "id": "py:tools/devstack/kepler_worktree_ctl.py",
@@ -4352,20 +4569,6 @@
         "kind": "python_module",
         "name": "test_wave3_stream_and_ptt",
         "out_degree": 8
-      },
-      {
-        "id": "py:src/human_ai_layer/privacy.py",
-        "in_degree": 1,
-        "kind": "python_module",
-        "name": "privacy",
-        "out_degree": 6
-      },
-      {
-        "id": "md:.agents/briefs/antigravity_wave1_brief.md",
-        "in_degree": 1,
-        "kind": "doc",
-        "name": "antigravity_wave1_brief.md",
-        "out_degree": 4
       }
     ]
   }

@@ -64,12 +64,14 @@ def _cmd_ask(cfg: AppConfig, args: argparse.Namespace) -> int:
         kernel.ingest(ev)
 
     privacy = PrivacyTier.LOCAL_ONLY if args.local_only else cfg.default_privacy
+    meta = {"mcp_tool": args.mcp_tool} if getattr(args, "mcp_tool", None) else {}
     signal = IntentSignal(
         prompt=args.prompt,
         surface="cli",
         urgency=float(args.urgency),
         privacy=privacy,
         preferred_model=args.model,
+        metadata=meta,
     )
     try:
         if getattr(args, "stream", False):
@@ -138,7 +140,12 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("daemon", help="Start the local multi-surface daemon.")
     ask = sub.add_parser("ask", help="Send an IntentSignal through the kernel.")
     ask.add_argument("prompt", help="Prompt text.")
-    ask.add_argument("--model", default=None, help="Preferred driver name (ollama|gemini|openai_compat).")
+    ask.add_argument(
+        "--model",
+        default=None,
+        help="Preferred driver name (ollama|gemini|anthropic|openai_compat|mcp).",
+    )
+    ask.add_argument("--mcp-tool", default=None, help="Target MCP tool name when using --model mcp.")
     ask.add_argument("--local-only", action="store_true", help="Block cloud model drivers.")
     ask.add_argument("--urgency", type=float, default=0.6, help="Urgency in [0.0, 1.0].")
     ask.add_argument("--stream", action="store_true", help="Stream tokens incrementally.")

@@ -18,6 +18,7 @@ from .ambient.hub import AmbientHub
 from .config import AppConfig
 from .kernel import CognitiveKernel, CommonGroundCompactor
 from .models.base import ModelError
+from .models.mcp_bridge import McpBridgeDriver
 from .models.router import ModelRouter
 from .protocol import AgencyLevel, AmbientEvent, IntentSignal, PrivacyTier
 from .store import CommonGroundStore
@@ -130,6 +131,11 @@ class HalDaemon:
             agency = AgencyLevel(str(data.get("agency_ceiling", AgencyLevel.PROPOSE.value)))
         except ValueError:
             agency = AgencyLevel.PROPOSE
+        meta: dict[str, Any] = {}
+        if data.get("mcp_tool"):
+            meta["mcp_tool"] = str(data["mcp_tool"])
+        if isinstance(data.get("mcp_arguments"), dict):
+            meta["mcp_arguments"] = dict(data["mcp_arguments"])
         return (
             IntentSignal(
                 prompt=prompt,
@@ -138,6 +144,7 @@ class HalDaemon:
                 privacy=privacy,
                 preferred_model=data.get("preferred_model"),
                 agency_ceiling=agency,
+                metadata=meta,
             ),
             None,
         )
@@ -229,6 +236,36 @@ class HalDaemon:
             return HTTPStatus.OK, out
         return HTTPStatus.BAD_REQUEST, {"error": "action must be start, frame, stop, or status"}
 
+    def _mcp_tools_payload(self) -> tuple[int, dict[str, Any]]:
+        driver = self.router.get_driver("mcp")
+        if not isinstance(driver, McpBridgeDriver) or not driver.is_available():
+            return HTTPStatus.OK, {"available": False, "tools": []}
+        try:
+            tools = driver.list_tools()
+        except ModelError as exc:
+            return HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)}
+        return HTTPStatus.OK, {"available": True, "tools": tools}
+
+    def _handle_mcp_call_post(self, data: dict[str, Any]) -> tuple[int, dict[str, Any]]:
+        driver = self.router.get_driver("mcp")
+        if not isinstance(driver, McpBridgeDriver) or not driver.is_available():
+            return HTTPStatus.SERVICE_UNAVAILABLE, {"error": "mcp driver unavailable"}
+        tool_name = str(data.get("tool", "")).strip()
+        if not tool_name:
+            return HTTPStatus.BAD_REQUEST, {"error": "tool is required"}
+        args = data.get("arguments")
+        if args is not None and not isinstance(args, dict):
+            return HTTPStatus.BAD_REQUEST, {"error": "arguments must be an object"}
+        try:
+            privacy = PrivacyTier(str(data.get("privacy", self.config.default_privacy.value)))
+        except ValueError:
+            privacy = PrivacyTier.LOCAL_ONLY
+        try:
+            result = driver.call_tool(tool_name, args or {}, privacy=privacy)
+        except ModelError as exc:
+            return HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)}
+        return HTTPStatus.OK, {"tool": tool_name, "result": result}
+
     def _handle_polling_post(self, data: dict[str, Any]) -> tuple[int, dict[str, Any]]:
         action = str(data.get("action", "")).strip().lower()
         if action == "pause":
@@ -283,6 +320,9 @@ class HalDaemon:
                     self._send_json(HTTPStatus.OK, {"count": len(items), "items": items})
                 elif path == "/ptt":
                     self._send_json(HTTPStatus.OK, daemon._ptt_status_payload())
+                elif path == "/mcp/tools":
+                    code, payload = daemon._mcp_tools_payload()
+                    self._send_json(code, payload)
                 else:
                     self._send_json(HTTPStatus.NOT_FOUND, {"error": f"Unknown route: {path}"})
 
@@ -339,6 +379,8 @@ class HalDaemon:
                     code, payload = daemon._handle_polling_post(data)
                 elif path == "/ptt":
                     code, payload = daemon._handle_ptt_post(data)
+                elif path == "/mcp/call":
+                    code, payload = daemon._handle_mcp_call_post(data)
                 elif path == "/queue/clear":
                     cleared = daemon.surface.clear_queue()
                     code, payload = HTTPStatus.OK, {"cleared": cleared, "count": daemon.surface.queue_count}

@@ -80,7 +80,12 @@ class IntentCodec:
             system=self.SYSTEM_PREAMBLE,
             privacy=signal.privacy,
             preferred_driver=signal.preferred_model,
-            metadata={"surface": signal.surface, "urgency": signal.urgency},
+            metadata={
+                **signal.metadata,
+                "surface": signal.surface,
+                "urgency": signal.urgency,
+                "raw_prompt": signal.prompt.strip(),
+            },
         )
 
     def decode_summary(self, text: str, max_chars: int = 240) -> str:
